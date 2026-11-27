@@ -1,0 +1,160 @@
+mysql> SELECT * FROM STUDENT;
++--------+----------+--------+---------+
+| STD_ID | NAME     | GENDER | SECTION |
++--------+----------+--------+---------+
+|    101 | KRISH    | MALE   | A       |
+|    102 | ALAY     | MALE   | B       |
+|    103 | PRIYANSH | MALE   | C       |
+|    104 | MONI     | FEMALE | A       |
+|    105 | RONI     | FEMALE | B       |
+|    106 | DISHA    | FEMALE | C       |
+|    107 | KARAN    | MALE   | A       |
+|    108 | NEHA     | FEMALE | B       |
++--------+----------+--------+---------+
+8 rows in set (0.008 sec)
+
+mysql> ALTER TABLE STUDENT
+    -> ADD COLUMN AGE INT ;
+
+mysql> ALTER TABLE STUDENT
+    -> ADD COLUMN CITY VARCHAR(30);
+
+mysql> ALTER TABLE STUDENT
+    -> MODIFY CITY VARCHAR(30) AFTER NAME;
+
+mysql> ALTER TABLE STUDENT
+    -> MODIFY COLUMN PHONE VARCHAR(20) FIRST;
+
+mysql> ALTER TABLE STUDENT
+    -> MODIFY COLUMN NAME VARCHAR(50) ;
+
+mysql> ALTER TABLE STUDENT
+    -> MODIFY COLUMN AGE SMALLINT;
+
+mysql> ALTER TABLE STUDENT
+    -> MODIFY COLUMN CITY VARCHAR(50) DEFAULT "PUNE";
+
+mysql> DESCRIBE STUDENT;
++---------+-------------+------+-----+---------+-------+
+| Field   | Type        | Null | Key | Default | Extra |
++---------+-------------+------+-----+---------+-------+
+| PHONE   | varchar(20) | YES  |     | NULL    |       |
+| STD_ID  | int         | NO   | PRI | NULL    |       |
+| NAME    | varchar(50) | YES  |     | NULL    |       |
+| CITY    | varchar(50) | YES  |     | PUNE    |       |
+| GENDER  | varchar(20) | YES  |     | NULL    |       |
+| SECTION | varchar(20) | YES  |     | NULL    |       |
+| AGE     | smallint    | YES  |     | NULL    |       |
++---------+-------------+------+-----+---------+-------+
+7 rows in set (0.021 sec)
+
+mysql> ALTER TABLE STUDENT
+    -> ALTER COLUMN CITY DROP DEFAULT;
+
+mysql> ALTER TABLE STUDENT
+    -> MODIFY COLUMN NAME VARCHAR(50) NOT NULL;
+
+mysql> ALTER TABLE STUDENT
+    -> ADD STATUS VARCHAR(10) NOT NULL DEFAULT "ACTIVE";
+
+mysql> ALTER TABLE STUDENT
+    -> MODIFY PHONE VARCHAR(20) UNIQUE;
+
+mysql> ALTER TABLE STUDENT
+    -> ADD CONSTRAINT CHK_AGE CHECK (AGE BETWEEN 5 AND 25);
+
+mysql> ALTER TABLE STUDENT
+    -> DROP CONSTRAINT CHK_AGE;
+
+mysql> ALTER TABLE STUDENT
+    -> DROP PRIMARY KEY;
+
+mysql> ALTER TABLE STUDENT
+    -> MODIFY COLUMN STD_ID INT PRIMARY KEY;
+
+mysql> ALTER TABLE STUDENT
+    -> MODIFY COLUMN STD_ID INT AUTO_INCREMENT;
+
+mysql> ALTER TABLE STUDENT
+    -> AUTO_INCREMENT = 200;
+
+mysql> INSERT INTO STUDENT (PHONE,NAME,CITY,GENDER,SECTION,AGE,STATUS) VALUES ("9979405322","NONE","AHMEDABAD","MALE","A",20,"ACTIVE");
+
+mysql> ALTER TABLE STUDENT
+    -> COMMENT = "HELLO !!";
+
+mysql> SELECT * FROM STUDENT;
++-------------+--------+----------+-----------+--------+---------+------+--------+
+| PHONE       | STD_ID | NAME     | CITY      | GENDER | SECTION | AGE  | STATUS |
++-------------+--------+----------+-----------+--------+---------+------+--------+
+| 9000000101  |    101 | KRISH    | AHMEDABAD | MALE   | A       |   16 | ACTIVE |
+| 9000000102  |    102 | ALAY     | SURAT     | MALE   | B       |   17 | ACTIVE |
+| 9000000103  |    103 | PRIYANSH | VADODARA  | MALE   | C       |   15 | ACTIVE |
+| 9000000104  |    104 | MONI     | RAJKOT    | FEMALE | A       |   16 | ACTIVE |
+| 9000000105  |    105 | RONI     | AHMEDABAD | FEMALE | B       |   18 | ACTIVE |
+| 9000000106  |    106 | DISHA    | SURAT     | FEMALE | C       |   17 | ACTIVE |
+| 9000000107  |    107 | KARAN    | PUNE      | MALE   | A       |   15 | ACTIVE |
+| 9227156210  |    108 | NEHA     | NULL      | FEMALE | B       |   16 | ACTIVE |
+| 9979405322  |    200 | NONE     | AHMEDABAD | MALE   | A       |   20 | ACTIVE |
+| 99794216322 |    201 | SAHIL    | VADODRA   | MALE   | A       |   10 | ACTIVE |
++-------------+--------+----------+-----------+--------+---------+------+--------+
+
+mysql> SHOW CREATE TABLE STUDENT;
++---------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| Table   | Create Table                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
++---------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| STUDENT | CREATE TABLE `student` (
+  `PHONE` varchar(20) DEFAULT NULL,
+  `STD_ID` int NOT NULL AUTO_INCREMENT,
+  `NAME` varchar(50) NOT NULL,
+  `CITY` varchar(50),
+  `GENDER` varchar(20) DEFAULT NULL,
+  `SECTION` varchar(20) DEFAULT NULL,
+  `AGE` smallint DEFAULT NULL,
+  `STATUS` varchar(10) NOT NULL DEFAULT 'ACTIVE',
+  PRIMARY KEY (`STD_ID`),
+  UNIQUE KEY `PHONE` (`PHONE`)
+) ENGINE=InnoDB AUTO_INCREMENT=202 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='HELLO !!' |
++---------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+mysql> ALTER TABLE STUDENT
+    -> ADD COLUMN EMAIL VARCHAR(50),
+    -> RENAME COLUMN SECTION TO DIVISIONN,
+    -> DROP COLUMN CITY;
+Query OK, 0 rows affected (0.735 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

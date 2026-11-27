@@ -1,0 +1,165 @@
+ mysql> CREATE DATABASE ALTER_PRA;
+Query OK, 1 row affected (0.081 sec)
+
+mysql> USE ALTER_PRA;
+Database changed
+mysql> CREATE TABLE SAMPLE (
+    -> STD_ID INT PRIMARY KEY,
+    -> STD_NAME VARCHAR(30),
+    -> STD_DIV VARCHAR(20),
+    -> STD_GEN VARCHAR(20)
+    -> );
+Query OK, 0 rows affected (0.159 sec)
+
+mysql> INSERT INTO SAMPLE VALUES (101,"KRISH","A","MALE"),
+    -> (102,"ALAY","B","MALE");
+Query OK, 2 rows affected (0.188 sec)
+Records: 2  Duplicates: 0  Warnings: 0
+
+mysql> SELECT * FROM SAMPLE;
++--------+----------+---------+---------+
+| STD_ID | STD_NAME | STD_DIV | STD_GEN |
++--------+----------+---------+---------+
+|    101 | KRISH    | A       | MALE    |
+|    102 | ALAY     | B       | MALE    |
++--------+----------+---------+---------+
+2 rows in set (0.007 sec)
+
+mysql> INSERT INTO SAMPLE VALUES (103,"PRIYANSH","C","MALE"),
+    -> (104,"MONI","A","FEMALE"),
+    -> (105,"RONI","B","FEMALE");
+Query OK, 3 rows affected (0.468 sec)
+Records: 3  Duplicates: 0  Warnings: 0
+
+mysql> ALTER TABLE SAMPLE
+    -> RENAME COLUMN STD_NAME TO NAME;
+Query OK, 0 rows affected (0.545 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> ALTER TABLE SAMPLE
+    -> RENAME COLUMN STD_DIV TO SECTION;
+Query OK, 0 rows affected (0.545 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> ALTER TABLE SAMPLE
+    -> RENAME COLUMN STD_GEN TO GENDER ;
+Query OK, 0 rows affected (0.458 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> SELECT * FROM SAMPLE;
++--------+----------+---------+--------+
+| STD_ID | NAME     | SECTION | GENDER |
++--------+----------+---------+--------+
+|    101 | KRISH    | A       | MALE   |
+|    102 | ALAY     | B       | MALE   |
+|    103 | PRIYANSH | C       | MALE   |
+|    104 | MONI     | A       | FEMALE |
+|    105 | RONI     | B       | FEMALE |
++--------+----------+---------+--------+
+5 rows in set (0.009 sec)
+
+mysql> ALTER TABLE SAMPLE
+    -> ADD COLUMN HEIGHT INT;
+Query OK, 0 rows affected (0.592 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> ALTER TABLE SAMPLE
+    -> ALTER COLUMN HEIGHT SET DEFAULT 5;
+Query OK, 0 rows affected (0.521 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> SELECT * FROM SAMPLE;
++--------+----------+---------+--------+--------+
+| STD_ID | NAME     | SECTION | GENDER | HEIGHT |
++--------+----------+---------+--------+--------+
+|    101 | KRISH    | A       | MALE   |   NULL |
+|    102 | ALAY     | B       | MALE   |   NULL |
+|    103 | PRIYANSH | C       | MALE   |   NULL |
+|    104 | MONI     | A       | FEMALE |   NULL |
+|    105 | RONI     | B       | FEMALE |   NULL |
++--------+----------+---------+--------+--------+
+5 rows in set (0.007 sec)
+
+mysql> ALTER TABLE SAMPLE
+    -> MODIFY COLUMN STD_ID INT NOT NULL;
+Query OK, 0 rows affected (0.527 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> DESCRIBE SAMPLE;
++---------+-------------+------+-----+---------+-------+
+| Field   | Type        | Null | Key | Default | Extra |
++---------+-------------+------+-----+---------+-------+
+| STD_ID  | int         | NO   | PRI | NULL    |       |
+| NAME    | varchar(30) | YES  |     | NULL    |       |
+| SECTION | varchar(20) | YES  |     | NULL    |       |
+| GENDER  | varchar(20) | YES  |     | NULL    |       |
+| HEIGHT  | int         | YES  |     | 5       |       |
++---------+-------------+------+-----+---------+-------+
+5 rows in set (0.272 sec)
+
+mysql> ALTER TABLE SAMPLE
+    -> MODIFY GENDER VARCHAR(20) AFTER NAME;
+Query OK, 0 rows affected (1.580 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> SELECT * FROM SAMPLE;
++--------+----------+--------+---------+--------+
+| STD_ID | NAME     | GENDER | SECTION | HEIGHT |
++--------+----------+--------+---------+--------+
+|    101 | KRISH    | MALE   | A       |   NULL |
+|    102 | ALAY     | MALE   | B       |   NULL |
+|    103 | PRIYANSH | MALE   | C       |   NULL |
+|    104 | MONI     | FEMALE | A       |   NULL |
+|    105 | RONI     | FEMALE | B       |   NULL |
++--------+----------+--------+---------+--------+
+5 rows in set (0.008 sec)
+
+mysql> ALTER TABLE SAMPLE
+    -> DROP COLUMN HEIGHT;
+Query OK, 0 rows affected (0.585 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> ALTER TABLE SAMPLE
+    -> RENAME TO STUDENT
+    -> ;
+Query OK, 0 rows affected (0.193 sec)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
