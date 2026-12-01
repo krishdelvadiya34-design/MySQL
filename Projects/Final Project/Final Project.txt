@@ -1,0 +1,801 @@
+FINAL PROJECT:
+==============
+
+
+mysql> CREATE DATABASE Final_Project;
+Query OK, 1 row affected (0.366 sec)
+
+mysql> USE Final_Project;
+Database changed
+
+
+Students Table :
+================
+
+mysql> CREATE TABLE Students (
+    -> StudentID INT PRIMARY KEY,
+    -> FirstName VARCHAR(30),
+    -> LastName VARCHAR(30),
+    -> Email VARCHAR(100),
+    -> BirthDate DATE,
+    -> EnrollmentDate DATE
+    -> );
+
+mysql> INSERT INTO Students VALUES
+    -> (1,"Krish","Delvadiya","krishdelvadiya34@gmail.com","2009-04-01","2026-01-01"),
+    -> (2,"Aarav","Shah","aaravshah12@gmail.com","2007-06-15","2023-02-04"),
+    -> (3,"Priya","Patel","priyapatel21@gmail.com","2006-11-22","2022-07-04"),
+    -> (4,"Rohan","Mehta","rohanmehta45@gmail.com","2008-02-08","2024-06-17"),
+    -> (5,"Ananya","Iyer","ananyaiyer09@gmail.com","2007-09-30","2023-07-10"),
+    -> (6,"Vikram","Singh","vikramsingh77@gmail.com","2006-07-12","2022-06-20"),
+    -> (7,"Sneha","Desai","snehadesai18@gmail.com","2008-12-25","2025-01-08"),
+    -> (8,"Karan","Joshi","karanjoshi53@gmail.com","2009-03-05","2025-06-23"),
+    -> (9,"Meera","Nair","meeranair66@gmail.com","2007-10-18","2024-01-15"),
+    -> (10,"Isha","Gupta","ishagupta29@gmail.com","2008-05-27","2026-03-09");
+
+mysql> SELECT * FROM Students;
++-----------+-----------+-----------+----------------------------+------------+----------------+
+| StudentID | FirstName | LastName  | Email                      | BirthDate  | EnrollmentDate |
++-----------+-----------+-----------+----------------------------+------------+----------------+
+|         1 | Krish     | Delvadiya | krishdelvadiya34@gmail.com | 2009-04-01 | 2026-01-01     |
+|         2 | Aarav     | Shah      | aaravshah12@gmail.com      | 2007-06-15 | 2023-02-04     |
+|         3 | Priya     | Patel     | priyapatel21@gmail.com     | 2006-11-22 | 2022-07-04     |
+|         4 | Rohan     | Mehta     | rohanmehta45@gmail.com     | 2008-02-08 | 2024-06-17     |
+|         5 | Ananya    | Iyer      | ananyaiyer09@gmail.com     | 2007-09-30 | 2023-07-10     |
+|         6 | Vikram    | Singh     | vikramsingh77@gmail.com    | 2006-07-12 | 2022-06-20     |
+|         7 | Sneha     | Desai     | snehadesai18@gmail.com     | 2008-12-25 | 2025-01-08     |
+|         8 | Karan     | Joshi     | karanjoshi53@gmail.com     | 2009-03-05 | 2025-06-23     |
+|         9 | Meera     | Nair      | meeranair66@gmail.com      | 2007-10-18 | 2024-01-15     |
+|        10 | Isha      | Gupta     | ishagupta29@gmail.com      | 2008-05-27 | 2026-03-09     |
++-----------+-----------+-----------+----------------------------+------------+----------------+
+
+
+Courses Table :
+===============
+
+mysql> CREATE TABLE Courses (
+    -> CourseID INT PRIMARY KEY,
+    -> CourseName VARCHAR(50),
+    -> DepartmentID INT,
+    -> Credits INT
+    -> );
+
+mysql> INSERT INTO Courses VALUES
+    -> (101,"Introduction to SQL",1,3),
+    -> (102,"Data Structures",2,4),
+    -> (103,"Database Management Systems",1,4),
+    -> (104,"Operating Systems",2,4),
+    -> (105,"Web Development",3,3),
+    -> (106,"Computer Networks",2,3),
+    -> (107,"Python Programming",3,2);
+
+mysql> SELECT * FROM Courses;
++----------+-----------------------------+--------------+---------+
+| CourseID | CourseName                  | DepartmentID | Credits |
++----------+-----------------------------+--------------+---------+
+|      101 | Introduction to SQL         |            1 |       3 |
+|      102 | Data Structures             |            2 |       4 |
+|      103 | Database Management Systems |            1 |       4 |
+|      104 | Operating Systems           |            2 |       4 |
+|      105 | Web Development             |            3 |       3 |
+|      106 | Computer Networks           |            2 |       3 |
+|      107 | Python Programming          |            3 |       2 |
++----------+-----------------------------+--------------+---------+
+
+
+Departments Table :
+===================
+
+mysql> CREATE TABLE Departments (
+    -> DepartmentID INT PRIMARY KEY,
+    -> DepartmentName VARCHAR(50)
+    -> );
+
+mysql> INSERT INTO Departments VALUES
+    -> (1,"Computer Science"),
+    -> (2,"Mathematics"),
+    -> (3,"Science");
+
+mysql> SELECT * FROM Departments;
++--------------+------------------+
+| DepartmentID | DepartmentName   |
++--------------+------------------+
+|            1 | Computer Science |
+|            2 | Mathematics      |
+|            3 | Science          |
++--------------+------------------+
+
+
+Instructors Table :
+===================
+
+mysql> CREATE TABLE Instructors (
+    -> InstructorID INT PRIMARY KEY,
+    -> FirstName VARCHAR(30),
+    -> LastName VARCHAR(30),
+    -> Email VARCHAR(100),
+    -> DepartmentID INT,
+    -> FOREIGN KEY(DepartmentID) REFERENCES Departments(DepartmentID)
+    -> ON UPDATE CASCADE
+    -> ON DELETE CASCADE
+    -> );
+
+mysql> INSERT INTO Instructors VALUES
+    -> (1, "Jack", "William", "jackw159@gmail.com", 1),
+    -> (2, "Emily", "Johnson", "emily.johnson88@gmail.com", 2),
+    -> (3, "Rahul", "Sharma", "rahul.sharma21@gmail.com", 3),
+    -> (4, "Sophia", "Brown", "sophiab204@gmail.com", 1),
+    -> (5, "Priya", "Patel", "priyapatel07@gmail.com", 2);
+
+mysql> SELECT * FROM Instructors;
++--------------+-----------+----------+---------------------------+--------------+
+| InstructorID | FirstName | LastName | Email                     | DepartmentID |
++--------------+-----------+----------+---------------------------+--------------+
+|            1 | Jack      | William  | jackw159@gmail.com        |            1 |
+|            2 | Emily     | Johnson  | emily.johnson88@gmail.com |            2 |
+|            3 | Rahul     | Sharma   | rahul.sharma21@gmail.com  |            3 |
+|            4 | Sophia    | Brown    | sophiab204@gmail.com      |            1 |
+|            5 | Priya     | Patel    | priyapatel07@gmail.com    |            2 |
++--------------+-----------+----------+---------------------------+--------------+
+
+
+Enrollment Table :
+==================
+
+mysql> CREATE TABLE Enrollment (
+    -> EnrollmentID INT PRIMARY KEY,
+    -> StudentID INT,
+    -> CourseID INT,
+    -> EnrollmentDate DATE,
+    -> FOREIGN KEY(StudentID) REFERENCES Students(StudentID)
+    -> ON UPDATE CASCADE
+    -> ON DELETE CASCADE,
+    -> FOREIGN KEY(CourseID) REFERENCES Courses(CourseID)
+    -> ON UPDATE CASCADE
+    -> ON DELETE CASCADE
+    -> );
+
+mysql> INSERT INTO Enrollment VALUES
+    -> (1, 1, 101, '2026-01-01'),
+    -> (2, 2, 102, '2023-02-04'),
+    -> (3, 3, 103, '2022-07-04'),
+    -> (4, 4, 104, '2024-06-17'),
+    -> (5, 5, 105, '2023-07-10'),
+    -> (6, 6, 101, '2022-06-20'),
+    -> (7, 7, 102, '2025-01-08'),
+    -> (8, 8, 103, '2025-06-23'),
+    -> (9, 9, 104, '2024-01-15'),
+    -> (10, 10, 105, '2026-03-09');
+
+mysql> SELECT * FROM Enrollment;
++--------------+-----------+----------+----------------+
+| EnrollmentID | StudentID | CourseID | EnrollmentDate |
++--------------+-----------+----------+----------------+
+|            1 |         1 |      101 | 2026-01-01     |
+|            2 |         2 |      102 | 2023-02-04     |
+|            3 |         3 |      103 | 2022-07-04     |
+|            4 |         4 |      104 | 2024-06-17     |
+|            5 |         5 |      105 | 2023-07-10     |
+|            6 |         6 |      101 | 2022-06-20     |
+|            7 |         7 |      102 | 2025-01-08     |
+|            8 |         8 |      103 | 2025-06-23     |
+|            9 |         9 |      104 | 2024-01-15     |
+|           10 |        10 |      105 | 2026-03-09     |
++--------------+-----------+----------+----------------+
+
+
+
+
+Quries :
+========
+
+1.
+
+Students Table :
+----------------
+
+mysql> UPDATE Students SET Email = "viky2549@gmail.com" WHERE StudentID = 6;
+
+mysql> DELETE FROM Students WHERE StudentID = 3;
+
+mysql> INSERT INTO STUDENTS VALUES
+    -> (11,"JAMS","PONDS","jammy157@gmail.com","2009-05-25","2025-05-04")
+    -> (12,"Mike","Willer","mike5795@gmail.com","2010-05-26","2026-02-25"),
+    -> (13,"Nancy","Willer","nancy254@gmail.com","2008-01-03","2025-09-25"),
+    -> (14,"will","Atredis","will873@gmail.com","2009-07-10","2025-06-08"),
+    -> (15,"Dustin","Piller","piller15@gmail.com","2007-05-26","2025-04-28");
+
+mysql> INSERT INTO Students VALUES
+    -> (16,"Lucas","Franks","luc548@gmail.com",'2008-05-01','2026-05-03'),
+    -> (17,"Emma","Clarke","emma.clarke21@gmail.com",'2007-11-14','2026-05-03'),
+    -> (18,"Noah","Bennett","noah.bennett09@gmail.com",'2008-02-27','2026-05-04'),
+    -> (19,"Olivia","Hayes","olivia.hayes77@gmail.com",'2007-08-09','2026-05-04'),
+    -> (20,"Liam","Foster","liam.foster33@gmail.com",'2008-01-19','2026-05-05');
+
+mysql> SELECT * FROM Students;
++-----------+-----------+-----------+----------------------------+------------+----------------+
+| StudentID | FirstName | LastName  | Email                      | BirthDate  | EnrollmentDate |
++-----------+-----------+-----------+----------------------------+------------+----------------+
+|         1 | Krish     | Delvadiya | krishdelvadiya34@gmail.com | 2009-04-01 | 2026-01-01     |
+|         2 | Aarav     | Shah      | aaravshah12@gmail.com      | 2007-06-15 | 2023-02-04     |
+|         4 | Rohan     | Mehta     | rohanmehta45@gmail.com     | 2008-02-08 | 2024-06-17     |
+|         5 | Ananya    | Iyer      | ananyaiyer09@gmail.com     | 2007-09-30 | 2023-07-10     |
+|         6 | Vikram    | Singh     | viky2549@gmail.com         | 2006-07-12 | 2022-06-20     |
+|         7 | Sneha     | Desai     | snehadesai18@gmail.com     | 2008-12-25 | 2025-01-08     |
+|         8 | Karan     | Joshi     | karanjoshi53@gmail.com     | 2009-03-05 | 2025-06-23     |
+|         9 | Meera     | Nair      | meeranair66@gmail.com      | 2007-10-18 | 2024-01-15     |
+|        10 | Isha      | Gupta     | ishagupta29@gmail.com      | 2008-05-27 | 2026-03-09     |
+|        11 | JAMS      | PONDS     | jammy157@gmail.com         | 2009-05-25 | 2025-05-04     |
+|        12 | Mike      | Willer    | mike5795@gmail.com         | 2010-05-26 | 2026-02-25     |
+|        13 | Nancy     | Willer    | nancy254@gmail.com         | 2008-01-03 | 2025-09-25     |
+|        14 | will      | Atredis   | will873@gmail.com          | 2009-07-10 | 2025-06-08     |
+|        15 | Dustin    | Piller    | piller15@gmail.com         | 2007-05-26 | 2025-04-28     |
+|        16 | Lucas     | Franks    | luc548@gmail.com           | 2008-05-01 | 2026-05-03     |
+|        17 | Emma      | Clarke    | emma.clarke21@gmail.com    | 2007-11-14 | 2026-05-03     |
+|        18 | Noah      | Bennett   | noah.bennett09@gmail.com   | 2008-02-27 | 2026-05-04     |
+|        19 | Olivia    | Hayes     | olivia.hayes77@gmail.com   | 2007-08-09 | 2026-05-04     |
+|        20 | Liam      | Foster    | liam.foster33@gmail.com    | 2008-01-19 | 2026-05-05     |
++-----------+-----------+-----------+----------------------------+------------+----------------+
+
+Courses Table :
+---------------
+
+mysql> UPDATE Courses SET Credits = 3 WHERE CourseID = 103;
+
+mysql> DELETE FROM Courses WHERE CourseID = 105;
+
+mysql> SELECT * FROM Courses;
++----------+-----------------------------+--------------+---------+
+| CourseID | CourseName                  | DepartmentID | Credits |
++----------+-----------------------------+--------------+---------+
+|      101 | Introduction to SQL         |            1 |       3 |
+|      102 | Data Structures             |            2 |       4 |
+|      103 | Database Management Systems |            1 |       3 |
+|      104 | Operating Systems           |            2 |       4 |
+|      106 | Computer Networks           |            2 |       3 |
+|      107 | Python Programming          |            3 |       2 |
++----------+-----------------------------+--------------+---------+
+
+Departments Table :
+-------------------
+
+mysql> INSERT INTO Departments VALUES (4,"ECONOMICS");
+
+mysql> UPDATE Departments SET DepartmentName = "ECO" WHERE DepartmentID = 4;
+
+mysql> SELECT * FROM Departments;
++--------------+------------------+
+| DepartmentID | DepartmentName   |
++--------------+------------------+
+|            1 | Computer Science |
+|            2 | Mathematics      |
+|            3 | Science          |
+|            4 | ECO              |
++--------------+------------------+
+
+mysql> DELETE FROM Departments WHERE DepartmentID = 4;
+
+Instructors Table :
+-------------------
+
+mysql> UPDATE Instructors SET DepartmentID = 3 WHERE InstructorID = 5;
+
+mysql> INSERT INTO Instructors VALUES (6,"Krish","Delvadiya","krishdelvadiya25@gmail.com",2);
+
+mysql> SELECT * FROM Instructors;
++--------------+-----------+-----------+----------------------------+--------------+
+| InstructorID | FirstName | LastName  | Email                      | DepartmentID |
++--------------+-----------+-----------+----------------------------+--------------+
+|            1 | Jack      | William   | jackw159@gmail.com         |            1 |
+|            2 | Emily     | Johnson   | emily.johnson88@gmail.com  |            2 |
+|            3 | Rahul     | Sharma    | rahul.sharma21@gmail.com   |            3 |
+|            4 | Sophia    | Brown     | sophiab204@gmail.com       |            1 |
+|            5 | Priya     | Patel     | priyapatel07@gmail.com     |            3 |
+|            6 | Krish     | Delvadiya | krishdelvadiya25@gmail.com |            2 |
++--------------+-----------+-----------+----------------------------+--------------+
+
+mysql> DELETE FROM Instructors WHERE InstructorID = 6;
+
+mysql> ALTER TABLE Instructors
+    -> ADD COLUMN SALARY INT;
+
+mysql> UPDATE Instructors SET SALARY = 50000 WHERE InstructorID = 1;
+mysql> UPDATE Instructors SET SALARY = 40000 WHERE InstructorID = 2;
+mysql> UPDATE Instructors SET SALARY = 45000 WHERE InstructorID = 3;
+mysql> UPDATE Instructors SET SALARY = 36000 WHERE InstructorID = 4;
+mysql> UPDATE Instructors SET SALARY = 76000 WHERE InstructorID = 5;
+
+mysql> SELECT * FROM INSTRUCTORS;
++--------------+-----------+----------+---------------------------+--------------+--------+
+| InstructorID | FirstName | LastName | Email                     | DepartmentID | SALARY |
++--------------+-----------+----------+---------------------------+--------------+--------+
+|            1 | Jack      | William  | jackw159@gmail.com        |            1 |  50000 |
+|            2 | Emily     | Johnson  | emily.johnson88@gmail.com |            2 |  40000 |
+|            3 | Rahul     | Sharma   | rahul.sharma21@gmail.com  |            3 |  45000 |
+|            4 | Sophia    | Brown    | sophiab204@gmail.com      |            1 |  36000 |
+|            5 | Priya     | Patel    | priyapatel07@gmail.com    |            3 |  76000 |
++--------------+-----------+----------+---------------------------+--------------+--------+
+
+
+Enrollment Table :
+------------------
+
+mysql> UPDATE Enrollment SET CourseID = 103 WHERE StudentID = 2;
+
+mysql> INSERT INTO ENROLLMENT VALUES
+    -> (11, 5, 103, "2026-05-05");
+    -> (12, 11, 101, '2025-03-12'),
+    -> (13, 12, 102, '2024-09-02'),
+    -> (14, 13, 101, '2026-02-18'),
+    -> (15, 14, 102, '2025-11-27'),
+    -> (16, 15, 102, '2026-07-10'),
+    -> (17, 1, 102, '2026-05-01'),
+    -> (18, 2, 101, '2026-05-01'),
+    -> (19, 16, 101, '2026-05-03'),
+    -> (20, 17, 101, '2026-05-03'),
+    -> (21, 18, 101, '2026-05-04'),
+    -> (22, 19, 101, '2026-05-04'),
+    -> (23, 20, 101, '2026-05-05');
+	
+mysql> UPDATE ENROLLMENT SET COURSEID = 101 WHERE ENROLLMENTID = 9;
+mysql> UPDATE ENROLLMENT SET COURSEID = 101 WHERE ENROLLMENTID = 8;
+mysql> UPDATE ENROLLMENT SET COURSEID = 102 WHERE ENROLLMENTID = 4;
+mysql> UPDATE ENROLLMENT SET COURSEID = 102 WHERE ENROLLMENTID = 2;
+
+mysql> SELECT * FROM Enrollment;
++--------------+-----------+----------+----------------+
+| EnrollmentID | StudentID | CourseID | EnrollmentDate |
++--------------+-----------+----------+----------------+
+|            1 |         1 |      101 | 2026-01-01     |
+|            2 |         2 |      102 | 2023-02-04     |
+|            4 |         4 |      102 | 2024-06-17     |
+|            6 |         6 |      101 | 2022-06-20     |
+|            7 |         7 |      102 | 2025-01-08     |
+|            8 |         8 |      101 | 2025-06-23     |
+|            9 |         9 |      101 | 2024-01-15     |
+|           11 |         5 |      103 | 2026-05-05     |
+|           12 |        11 |      101 | 2025-03-12     |
+|           13 |        12 |      102 | 2024-09-02     |
+|           14 |        13 |      101 | 2026-02-18     |
+|           15 |        14 |      102 | 2025-11-27     |
+|           16 |        15 |      102 | 2026-07-10     |
+|           17 |         1 |      102 | 2026-05-01     |
+|           18 |         2 |      101 | 2026-05-01     |
+|           19 |        16 |      101 | 2026-05-03     |
+|           20 |        17 |      101 | 2026-05-03     |
+|           21 |        18 |      101 | 2026-05-04     |
+|           22 |        19 |      101 | 2026-05-04     |
+|           23 |        20 |      101 | 2026-05-05     |
++--------------+-----------+----------+----------------+
+
+========================================================================================
+
+2.
+
+mysql> SELECT * FROM Students WHERE EnrollmentDate > "2022-12-31" ORDER BY StudentID;
++-----------+-----------+-----------+----------------------------+------------+----------------+
+| StudentID | FirstName | LastName  | Email                      | BirthDate  | EnrollmentDate |
++-----------+-----------+-----------+----------------------------+------------+----------------+
+|         1 | Krish     | Delvadiya | krishdelvadiya34@gmail.com | 2009-04-01 | 2026-01-01     |
+|         4 | Rohan     | Mehta     | rohanmehta45@gmail.com     | 2008-02-08 | 2024-06-17     |
+|         5 | Ananya    | Iyer      | ananyaiyer09@gmail.com     | 2007-09-30 | 2023-07-10     |
+|         7 | Sneha     | Desai     | snehadesai18@gmail.com     | 2008-12-25 | 2025-01-08     |
+|         8 | Karan     | Joshi     | karanjoshi53@gmail.com     | 2009-03-05 | 2025-06-23     |
+|         9 | Meera     | Nair      | meeranair66@gmail.com      | 2007-10-18 | 2024-01-15     |
+|        10 | Isha      | Gupta     | ishagupta29@gmail.com      | 2008-05-27 | 2026-03-09     |
+|        11 | JAMS      | PONDS     | jammy157@gmail.com         | 2009-05-25 | 2025-05-04     |
+|        12 | Mike      | Willer    | mike5795@gmail.com         | 2010-05-26 | 2026-02-25     |
+|        13 | Nancy     | Willer    | nancy254@gmail.com         | 2008-01-03 | 2025-09-25     |
+|        14 | will      | Atredis   | will873@gmail.com          | 2009-07-10 | 2025-06-08     |
+|        15 | Dustin    | Piller    | piller15@gmail.com         | 2007-05-26 | 2025-04-28     |
+|        16 | Lucas     | Franks    | luc548@gmail.com           | 2008-05-01 | 2026-05-03     |
+|        17 | Emma      | Clarke    | emma.clarke21@gmail.com    | 2007-11-14 | 2026-05-03     |
+|        18 | Noah      | Bennett   | noah.bennett09@gmail.com   | 2008-02-27 | 2026-05-04     |
+|        19 | Olivia    | Hayes     | olivia.hayes77@gmail.com   | 2007-08-09 | 2026-05-04     |
+|        20 | Liam      | Foster    | liam.foster33@gmail.com    | 2008-01-19 | 2026-05-05     |
++-----------+-----------+-----------+----------------------------+------------+----------------+
+
+
+========================================================================================
+
+3.
+
+mysql>  SELECT * FROM Courses WHERE DepartmentID = 2 LIMIT 5;
++----------+-------------------+--------------+---------+
+| CourseID | CourseName        | DepartmentID | Credits |
++----------+-------------------+--------------+---------+
+|      102 | Data Structures   |            2 |       4 |
+|      104 | Operating Systems |            2 |       4 |
+|      106 | Computer Networks |            2 |       3 |
++----------+-------------------+--------------+---------+
+
+
+========================================================================================
+
+4.
+
+mysql> SELECT E.CourseID, C.CourseName, COUNT(E.StudentID) AS Total_Student FROM Enrollment AS E
+    -> JOIN
+    -> Courses AS C
+    -> ON E.CourseID = C.CourseID
+    -> GROUP BY E.CourseID, C.CourseName
+    -> HAVING COUNT(E.StudentID) > 5;
++----------+---------------------+---------------+
+| CourseID | CourseName          | Total_Student |
++----------+---------------------+---------------+
+|      101 | Introduction to SQL |            12 |
+|      102 | Data Structures     |             7 |
++----------+---------------------+---------------+
+
+
+========================================================================================
+
+5.
+
+mysql> SELECT S.StudentID,S.FirstName,S.LastName FROM Students AS S
+    -> JOIN
+    -> Enrollment AS E
+    -> ON E.StudentID = S.StudentID
+    -> WHERE E.CourseID IN (101,102)
+    -> GROUP BY S.StudentID,S.FirstName,S.LastName
+    -> HAVING COUNT(E.CourseID) = 2;
++-----------+-----------+-----------+
+| StudentID | FirstName | LastName  |
++-----------+-----------+-----------+
+|         1 | Krish     | Delvadiya |
+|         2 | Aarav     | Shah      |
++-----------+-----------+-----------+
+
+
+========================================================================================
+
+6.
+
+mysql> SELECT S.StudentID,S.FirstName,S.LastName FROM STUDENTS AS S
+    -> JOIN
+    -> Enrollment AS E
+    -> ON S.StudentID = E.StudentID
+    -> WHERE E.CourseID = 101 OR E.CourseID = 102;
++-----------+-----------+-----------+
+| StudentID | FirstName | LastName  |
++-----------+-----------+-----------+
+|         1 | Krish     | Delvadiya |
+|         2 | Aarav     | Shah      |
+|         4 | Rohan     | Mehta     |
+|         6 | Vikram    | Singh     |
+|         7 | Sneha     | Desai     |
+|         8 | Karan     | Joshi     |
+|         9 | Meera     | Nair      |
+|        11 | JAMS      | PONDS     |
+|        12 | Mike      | Willer    |
+|        13 | Nancy     | Willer    |
+|        14 | will      | Atredis   |
+|        15 | Dustin    | Piller    |
+|         1 | Krish     | Delvadiya |
+|         2 | Aarav     | Shah      |
+|        16 | Lucas     | Franks    |
+|        17 | Emma      | Clarke    |
+|        18 | Noah      | Bennett   |
+|        19 | Olivia    | Hayes     |
+|        20 | Liam      | Foster    |
++-----------+-----------+-----------+
+
+
+========================================================================================
+
+7.
+
+mysql> SELECT CourseID,CourseName,AVG(Credits) OVER(PARTITION BY CourseName) AS AVG_Credits FROM Courses;
++----------+-----------------------------+-------------+
+| CourseID | CourseName                  | AVG_Credits |
++----------+-----------------------------+-------------+
+|      106 | Computer Networks           |      3.0000 |
+|      102 | Data Structures             |      4.0000 |
+|      103 | Database Management Systems |      3.0000 |
+|      101 | Introduction to SQL         |      3.0000 |
+|      104 | Operating Systems           |      4.0000 |
+|      107 | Python Programming          |      2.0000 |
++----------+-----------------------------+-------------+
+
+
+========================================================================================
+
+8.
+
+mysql> SELECT I.InstructorID, I.FirstName, I.LastName, C.CourseName, I.Salary FROM Instructors AS I
+    -> JOIN
+    -> Courses AS C
+    -> ON I.DepartmentID = C.DepartmentID
+    -> WHERE C.CourseID = 101
+    -> AND
+    -> I.SALARY = ( SELECT MAX(I1.SALARY) FROM Instructors AS I1
+    -> WHERE I1.DepartmentID = C.DepartmentID
+    -> );
++--------------+-----------+----------+---------------------+--------+
+| InstructorID | FirstName | LastName | CourseName          | Salary |
++--------------+-----------+----------+---------------------+--------+
+|            1 | Jack      | William  | Introduction to SQL |  50000 |
++--------------+-----------+----------+---------------------+--------+
+
+
+========================================================================================
+
+9.
+
+mysql> SELECT D.DepartmentName,COUNT(E.StudentID) AS Total_Students FROM Departments AS D
+    -> JOIN
+    -> Courses AS C
+    -> ON D.DepartmentID = C.DepartmentID
+    -> JOIN
+    -> Enrollment AS E
+    -> ON E.CourseID = C.CourseID
+    -> GROUP BY D.DepartmentName;
++------------------+----------------+
+| DepartmentName   | Total_Students |
++------------------+----------------+
+| Computer Science |             13 |
+| Mathematics      |              7 |
++------------------+----------------+
+
+
+========================================================================================
+
+10.
+
+mysql> SELECT S.StudentID,S.FirstName,S.LastName,C.CourseID,C.CourseName FROM Students AS S
+    -> INNER JOIN
+    -> Enrollment AS E
+    -> ON S.StudentID = E.StudentID
+    -> INNER JOIN
+    -> Courses AS C
+    -> ON C.CourseID = E.CourseID;
++-----------+-----------+-----------+----------+-----------------------------+
+| StudentID | FirstName | LastName  | CourseID | CourseName                  |
++-----------+-----------+-----------+----------+-----------------------------+
+|         1 | Krish     | Delvadiya |      101 | Introduction to SQL         |
+|         2 | Aarav     | Shah      |      102 | Data Structures             |
+|         4 | Rohan     | Mehta     |      102 | Data Structures             |
+|         6 | Vikram    | Singh     |      101 | Introduction to SQL         |
+|         7 | Sneha     | Desai     |      102 | Data Structures             |
+|         8 | Karan     | Joshi     |      101 | Introduction to SQL         |
+|         9 | Meera     | Nair      |      101 | Introduction to SQL         |
+|         5 | Ananya    | Iyer      |      103 | Database Management Systems |
+|        11 | JAMS      | PONDS     |      101 | Introduction to SQL         |
+|        12 | Mike      | Willer    |      102 | Data Structures             |
+|        13 | Nancy     | Willer    |      101 | Introduction to SQL         |
+|        14 | will      | Atredis   |      102 | Data Structures             |
+|        15 | Dustin    | Piller    |      102 | Data Structures             |
+|         1 | Krish     | Delvadiya |      102 | Data Structures             |
+|         2 | Aarav     | Shah      |      101 | Introduction to SQL         |
+|        16 | Lucas     | Franks    |      101 | Introduction to SQL         |
+|        17 | Emma      | Clarke    |      101 | Introduction to SQL         |
+|        18 | Noah      | Bennett   |      101 | Introduction to SQL         |
+|        19 | Olivia    | Hayes     |      101 | Introduction to SQL         |
+|        20 | Liam      | Foster    |      101 | Introduction to SQL         |
++-----------+-----------+-----------+----------+-----------------------------+
+
+
+========================================================================================
+
+11.
+
+mysql> SELECT S.StudentID,S.FirstName,S.LastName,C.CourseID,C.CourseName FROM Students AS S
+    -> LEFT JOIN
+    -> Enrollment AS E
+    -> ON S.StudentID = E.StudentID
+    -> LEFT JOIN
+    -> Courses AS C
+    -> ON C.CourseID = E.CourseID;
++-----------+-----------+-----------+----------+-----------------------------+
+| StudentID | FirstName | LastName  | CourseID | CourseName                  |
++-----------+-----------+-----------+----------+-----------------------------+
+|         1 | Krish     | Delvadiya |      101 | Introduction to SQL         |
+|         1 | Krish     | Delvadiya |      102 | Data Structures             |
+|         2 | Aarav     | Shah      |      102 | Data Structures             |
+|         2 | Aarav     | Shah      |      101 | Introduction to SQL         |
+|         4 | Rohan     | Mehta     |      102 | Data Structures             |
+|         5 | Ananya    | Iyer      |      103 | Database Management Systems |
+|         6 | Vikram    | Singh     |      101 | Introduction to SQL         |
+|         7 | Sneha     | Desai     |      102 | Data Structures             |
+|         8 | Karan     | Joshi     |      101 | Introduction to SQL         |
+|         9 | Meera     | Nair      |      101 | Introduction to SQL         |
+|        10 | Isha      | Gupta     |     NULL | NULL                        |
+|        11 | JAMS      | PONDS     |      101 | Introduction to SQL         |
+|        12 | Mike      | Willer    |      102 | Data Structures             |
+|        13 | Nancy     | Willer    |      101 | Introduction to SQL         |
+|        14 | will      | Atredis   |      102 | Data Structures             |
+|        15 | Dustin    | Piller    |      102 | Data Structures             |
+|        16 | Lucas     | Franks    |      101 | Introduction to SQL         |
+|        17 | Emma      | Clarke    |      101 | Introduction to SQL         |
+|        18 | Noah      | Bennett   |      101 | Introduction to SQL         |
+|        19 | Olivia    | Hayes     |      101 | Introduction to SQL         |
+|        20 | Liam      | Foster    |      101 | Introduction to SQL         |
++-----------+-----------+-----------+----------+-----------------------------+
+
+
+========================================================================================
+
+12.
+
+mysql> SELECT S.StudentID, S.FirstName, S.LastName, C.CourseID, C.CourseName
+    -> FROM Students AS S
+    -> INNER JOIN Enrollment AS E ON S.StudentID = E.StudentID
+    -> INNER JOIN Courses AS C ON C.CourseID = E.CourseID
+    -> WHERE C.CourseID IN (
+    ->     SELECT CourseID
+    ->     FROM Enrollment
+    ->     GROUP BY CourseID
+    ->     HAVING COUNT(StudentID) > 10
+    -> );
++-----------+-----------+-----------+----------+---------------------+
+| StudentID | FirstName | LastName  | CourseID | CourseName          |
++-----------+-----------+-----------+----------+---------------------+
+|         1 | Krish     | Delvadiya |      101 | Introduction to SQL |
+|         6 | Vikram    | Singh     |      101 | Introduction to SQL |
+|         8 | Karan     | Joshi     |      101 | Introduction to SQL |
+|         9 | Meera     | Nair      |      101 | Introduction to SQL |
+|        11 | JAMS      | PONDS     |      101 | Introduction to SQL |
+|        13 | Nancy     | Willer    |      101 | Introduction to SQL |
+|         2 | Aarav     | Shah      |      101 | Introduction to SQL |
+|        16 | Lucas     | Franks    |      101 | Introduction to SQL |
+|        17 | Emma      | Clarke    |      101 | Introduction to SQL |
+|        18 | Noah      | Bennett   |      101 | Introduction to SQL |
+|        19 | Olivia    | Hayes     |      101 | Introduction to SQL |
+|        20 | Liam      | Foster    |      101 | Introduction to SQL |
++-----------+-----------+-----------+----------+---------------------+
+
+
+========================================================================================
+
+13.
+
+mysql> SELECT StudentID,FirstName,LastName,YEAR(EnrollmentDate) FROM Students;
++-----------+-----------+-----------+----------------------+
+| StudentID | FirstName | LastName  | YEAR(EnrollmentDate) |
++-----------+-----------+-----------+----------------------+
+|         1 | Krish     | Delvadiya |                 2026 |
+|         2 | Aarav     | Shah      |                 2023 |
+|         4 | Rohan     | Mehta     |                 2024 |
+|         5 | Ananya    | Iyer      |                 2023 |
+|         6 | Vikram    | Singh     |                 2022 |
+|         7 | Sneha     | Desai     |                 2025 |
+|         8 | Karan     | Joshi     |                 2025 |
+|         9 | Meera     | Nair      |                 2024 |
+|        10 | Isha      | Gupta     |                 2026 |
+|        11 | JAMS      | PONDS     |                 2025 |
+|        12 | Mike      | Willer    |                 2026 |
+|        13 | Nancy     | Willer    |                 2025 |
+|        14 | will      | Atredis   |                 2025 |
+|        15 | Dustin    | Piller    |                 2025 |
+|        16 | Lucas     | Franks    |                 2026 |
+|        17 | Emma      | Clarke    |                 2026 |
+|        18 | Noah      | Bennett   |                 2026 |
+|        19 | Olivia    | Hayes     |                 2026 |
+|        20 | Liam      | Foster    |                 2026 |
++-----------+-----------+-----------+----------------------+
+
+
+========================================================================================
+
+14.
+
+mysql> SELECT StudentID,CONCAT(FirstName," ",LastName) AS Full_Name FROM Students;
++-----------+-----------------+
+| StudentID | Full_Name       |
++-----------+-----------------+
+|         1 | Krish Delvadiya |
+|         2 | Aarav Shah      |
+|         4 | Rohan Mehta     |
+|         5 | Ananya Iyer     |
+|         6 | Vikram Singh    |
+|         7 | Sneha Desai     |
+|         8 | Karan Joshi     |
+|         9 | Meera Nair      |
+|        10 | Isha Gupta      |
+|        11 | JAMS PONDS      |
+|        12 | Mike Willer     |
+|        13 | Nancy Willer    |
+|        14 | will Atredis    |
+|        15 | Dustin Piller   |
+|        16 | Lucas Franks    |
+|        17 | Emma Clarke     |
+|        18 | Noah Bennett    |
+|        19 | Olivia Hayes    |
+|        20 | Liam Foster     |
++-----------+-----------------+
+19 rows in set (0.011 sec)
+
+
+========================================================================================
+
+15.
+
+mysql> SELECT C.CourseID,C.CourseName,COUNT(E.StudentID) AS Enrolled_Students,SUM(COUNT(E.StudentID)) OVER(ORDER BY C.CourseID) AS Running_Total
+    -> FROM Courses AS C
+    -> LEFT JOIN
+    -> Enrollment AS E
+    -> ON E.CourseID = C.CourseID
+    -> GROUP BY C.CourseID,C.CourseName;
++----------+-----------------------------+-------------------+---------------+
+| CourseID | CourseName                  | Enrolled_Students | Running_Total |
++----------+-----------------------------+-------------------+---------------+
+|      101 | Introduction to SQL         |                12 |            12 |
+|      102 | Data Structures             |                 7 |            19 |
+|      103 | Database Management Systems |                 1 |            20 |
+|      104 | Operating Systems           |                 0 |            20 |
+|      106 | Computer Networks           |                 0 |            20 |
+|      107 | Python Programming          |                 0 |            20 |
++----------+-----------------------------+-------------------+---------------+
+
+
+========================================================================================
+
+16.
+
+mysql> SELECT StudentID,FirstName,LastName,EnrollmentDate,
+    -> CASE
+    -> WHEN YEAR(CURDATE()) - YEAR(EnrollmentDate) >= 4 THEN 'Senior'
+    -> WHEN YEAR(CURDATE()) - YEAR(EnrollmentDate) < 4 THEN 'Junior'
+    -> ELSE "NULL"
+    -> END AS Ranking
+    -> FROM Students;
++-----------+-----------+-----------+----------------+---------+
+| StudentID | FirstName | LastName  | EnrollmentDate | Ranking |
++-----------+-----------+-----------+----------------+---------+
+|         1 | Krish     | Delvadiya | 2026-01-01     | Junior  |
+|         2 | Aarav     | Shah      | 2021-02-05     | Senior  |
+|         4 | Rohan     | Mehta     | 2024-06-17     | Junior  |
+|         5 | Ananya    | Iyer      | 2023-07-10     | Junior  |
+|         6 | Vikram    | Singh     | 2022-06-20     | Senior  |
+|         7 | Sneha     | Desai     | 2025-01-08     | Junior  |
+|         8 | Karan     | Joshi     | 2025-06-23     | Junior  |
+|         9 | Meera     | Nair      | 2024-01-15     | Junior  |
+|        10 | Isha      | Gupta     | 2026-03-09     | Junior  |
+|        11 | JAMS      | PONDS     | 2025-05-04     | Junior  |
+|        12 | Mike      | Willer    | 2026-02-25     | Junior  |
+|        13 | Nancy     | Willer    | 2025-09-25     | Junior  |
+|        14 | will      | Atredis   | 2025-06-08     | Junior  |
+|        15 | Dustin    | Piller    | 2025-04-28     | Junior  |
+|        16 | Lucas     | Franks    | 2026-05-03     | Junior  |
+|        17 | Emma      | Clarke    | 2026-05-03     | Junior  |
+|        18 | Noah      | Bennett   | 2026-05-04     | Junior  |
+|        19 | Olivia    | Hayes     | 2026-05-04     | Junior  |
+|        20 | Liam      | Foster    | 2026-05-05     | Junior  |
++-----------+-----------+-----------+----------------+---------+
+
+
+========================================================================================
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
