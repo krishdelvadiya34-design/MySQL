@@ -770,6 +770,8 @@ mysql> SELECT StudentID,FirstName,LastName,EnrollmentDate,
 
 
 
+https://docs.google.com/document/d/1W2Xu6KXCbZPbDBQ8EU5MzHRRxMOrHOTc1M7UJdmQJMs/edit?tab=t.0
+
 
 
 

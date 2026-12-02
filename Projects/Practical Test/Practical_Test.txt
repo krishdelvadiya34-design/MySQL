@@ -1,0 +1,692 @@
+Practical Test :
+================
+
+
+Tables :
+========
+
+1. Patients :
+-------------
+
+mysql> CREATE TABLE Patients (
+    -> Patient_id INT PRIMARY KEY,
+    -> Name VARCHAR(50),
+    -> DOB DATE,
+    -> Gender VARCHAR(10),
+    -> Phone_Number VARCHAR(12),
+    -> Email VARCHAR(100),
+    -> Address VARCHAR(200),
+    -> Registration_date DATE
+    -> );
+
+
+
+
+
+
+
+
+
+2. Doctors :
+------------
+
+mysql> CREATE TABLE Doctors (
+    -> Doctor_id INT PRIMARY KEY,
+    -> Name VARCHAR(50),
+    -> Specialization VARCHAR(50),
+    -> Phone_Number VARCHAR(12),
+    -> Email VARCHAR(100),
+    -> Available_days DATE,
+    -> Consultation_fee INT
+    -> );
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+3. Appointments :
+-----------------
+
+mysql> CREATE TABLE Appointments (
+    -> Appointment_id INT PRIMARY KEY,
+    -> Patient_id INT,
+    -> Doctor_id INT,
+    -> Appointment_date DATE,
+    -> Status VARCHAR(20),
+    -> FOREIGN KEY(Patient_id) REFERENCES Patients(Patient_id)
+    -> ON UPDATE CASCADE
+    -> ON DELETE CASCADE,
+    -> FOREIGN KEY(Doctor_id) REFERENCES Doctors(Doctor_id)
+    -> ON UPDATE CASCADE
+    -> ON DELETE CASCADE
+    -> );
+Query OK, 0 rows affected (1.077 sec)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+4. Medical Records :
+--------------------
+
+mysql> CREATE TABLE Medical_Records (
+    -> Record_id INT PRIMARY KEY,
+    -> Patient_id INT,
+    -> Doctor_id INT,
+    -> Diagnosis VARCHAR(100),
+    -> Prescription VARCHAR(100),
+    -> Treatment_date DATE,
+    -> FOREIGN KEY(Patient_id) REFERENCES Patients(Patient_id)
+    -> ON UPDATE CASCADE
+    -> ON DELETE CASCADE,
+    -> FOREIGN KEY(Doctor_id) REFERENCES Doctors(Doctor_id)
+    -> ON UPDATE CASCADE
+    -> ON DELETE CASCADE
+    -> );
+
+
+
+
+
+
+
+
+
+5. Billing :
+------------
+
+mysql> CREATE TABLE Billing (
+    -> Invoice_id INT PRIMARY KEY,
+    -> Patient_id INT,
+    -> Appointment_id INT,
+    -> Amount FLOAT,
+    -> Payment_Status VARCHAR(20),
+    -> Payment_date DATE,
+    -> FOREIGN KEY(Patient_id) REFERENCES Patients(Patient_id)
+    -> ON UPDATE CASCADE
+    -> ON DELETE CASCADE,
+    -> FOREIGN KEY(Appointment_id) REFERENCES Appointments(Appointment_id)
+    -> ON UPDATE CASCADE
+    -> ON DELETE CASCADE
+    -> );
+
+
+
+
+
+
+
+
+
+
+6. Departments :
+----------------
+
+mysql> CREATE TABLE Departments (
+    -> Department_id INT PRIMARY KEY,
+    -> Department_Name VARCHAR(50)
+    -> );
+
+
+
+
+
+7. Doctor Department :
+----------------------
+
+mysql> CREATE TABLE Doctor_Department (
+    -> Doctor_id INT,
+    -> Department_id INT,
+    -> FOREIGN KEY(Doctor_id) REFERENCES Doctors(Doctor_id)
+    -> ON UPDATE CASCADE
+    -> ON DELETE CASCADE,
+    -> FOREIGN KEY(Department_id) REFERENCES Departments(Department_id)
+    -> ON UPDATE CASCADE
+    -> ON DELETE CASCADE
+    -> );
+
+
+
+
+Tasks :
+=======
+
+1.
+
+Patients :
+==========
+
+INSERT INTO Patients (Patient_id, Name, DOB, Gender, Phone_Number, Email, Address, Registration_date) VALUES
+(1, 'Rahul Sharma', '1990-05-14', 'Male', '9876543210', 'rahul.sharma@gmail.com', '12 MG Road, Rajkot', '2025-03-12'),
+(2, 'Priya Patel', '1995-08-22', 'Female', '9876543211', 'priya.patel@gmail.com', '45 Kalawad Road, Rajkot', '2023-07-19'),
+(3, 'Amit Shah', '1985-02-03', 'Male', '9876543212', 'amit.shah@gmail.com', '8 Race Course, Rajkot', '2026-02-08'),
+(4, 'Neha Mehta', '1992-11-30', 'Female', '9876543213', 'neha.mehta@gmail.com', '23 University Road, Rajkot', '2024-05-23'),
+(5, 'Vikram Joshi', '1978-07-19', 'Male', '9876543214', 'vikram.joshi@gmail.com', '67 Yagnik Road, Rajkot', '2023-01-14'),
+(6, 'Anjali Desai', '2000-01-25', 'Female', '9876543215', 'anjali.desai@gmail.com', '14 Raiya Road, Rajkot', '2026-06-30'),
+(7, 'Karan Trivedi', '1988-09-09', 'Male', '9876543216', 'karan.trivedi@gmail.com', '90 Gondal Road, Rajkot', '2025-09-05'),
+(8, 'Pooja Rathod', '1993-04-17', 'Female', '9876543217', 'pooja.rathod@gmail.com', '5 Nana Mava Road, Rajkot', '2024-11-17'),
+(9, 'Suresh Kumar', '1970-12-01', 'Male', '9876543218', 'suresh.kumar@gmail.com', '31 Bhaktinagar, Rajkot', '2023-10-02'),
+(10, 'Divya Solanki', '1998-06-11', 'Female', '9876543219', 'divya.solanki@gmail.com', '77 Kothariya Road, Rajkot', '2026-04-21'),
+(11, 'Manish Parmar', '1982-03-28', 'Male', '9876543220', 'manish.parmar@gmail.com', '19 Jawahar Road, Rajkot', '2024-02-09'),
+(12, 'Riya Jani', '2002-10-05', 'Female', '9876543221', 'riya.jani@gmail.com', '52 Amin Marg, Rajkot', '2025-12-18'),
+(13, 'Harsh Vora', '1996-02-14', 'Male', '9876543222', 'harsh.vora@gmail.com', '3 Sadhu Vaswani Road, Rajkot', '2023-04-27'),
+(14, 'Kavita Chauhan', '1975-08-08', 'Female', '9876543223', 'kavita.chauhan@gmail.com', '88 Mavdi Road, Rajkot', '2026-09-11'),
+(15, 'Nilesh Pandya', '1980-05-30', 'Male', '9876543224', 'nilesh.pandya@gmail.com', '41 Limda Chowk, Rajkot', '2025-06-24'),
+(16, 'Sneha Kapadia', '1991-12-12', 'Female', '9876543225', 'sneha.kapadia@gmail.com', '26 Jubilee Garden, Rajkot', '2024-08-03'),
+(17, 'Rohan Gohil', '1999-07-07', 'Male', '9876543226', 'rohan.gohil@gmail.com', '10 Ring Road, Rajkot', '2023-12-15'),
+(18, 'Meera Bhatt', '1987-01-20', 'Female', '9876543227', 'meera.bhatt@gmail.com', '64 Indira Circle, Rajkot', '2026-01-19'),
+(19, 'Deepak Raval', '1965-09-15', 'Male', '9876543228', 'deepak.raval@gmail.com', '35 Panchnath Road, Rajkot', '2025-01-30'),
+(20, 'Isha Dave', '2004-03-03', 'Female', '9876543229', 'isha.dave@gmail.com', '72 Aji Dam Road, Rajkot', '2024-10-26');
+
+
+mysql> SELECT * FROM Patients;
++------------+----------------+------------+--------+--------------+--------------------------+------------------------------+-------------------+
+| Patient_id | Name           | DOB        | Gender | Phone_Number | Email                    | Address                      | Registration_date |
++------------+----------------+------------+--------+--------------+--------------------------+------------------------------+-------------------+
+|          1 | Rahul Sharma   | 1990-05-14 | Male   | 9876543210   | rahul.sharma@gmail.com   | 12 MG Road, Rajkot           | 2025-03-12        |
+|          2 | Priya Patel    | 1995-08-22 | Female | 9876543211   | priya.patel@gmail.com    | 45 Kalawad Road, Rajkot      | 2023-07-19        |
+|          3 | Amit Shah      | 1985-02-03 | Male   | 9876543212   | amit.shah@gmail.com      | 8 Race Course, Rajkot        | 2026-02-08        |
+|          4 | Neha Mehta     | 1992-11-30 | Female | 9876543213   | neha.mehta@gmail.com     | 23 University Road, Rajkot   | 2024-05-23        |
+|          5 | Vikram Joshi   | 1978-07-19 | Male   | 9876543214   | vikram.joshi@gmail.com   | 67 Yagnik Road, Rajkot       | 2023-01-14        |
+|          6 | Anjali Desai   | 2000-01-25 | Female | 9876543215   | anjali.desai@gmail.com   | 14 Raiya Road, Rajkot        | 2026-06-30        |
+|          7 | Karan Trivedi  | 1988-09-09 | Male   | 9876543216   | karan.trivedi@gmail.com  | 90 Gondal Road, Rajkot       | 2025-09-05        |
+|          8 | Pooja Rathod   | 1993-04-17 | Female | 9876543217   | pooja.rathod@gmail.com   | 5 Nana Mava Road, Rajkot     | 2024-11-17        |
+|          9 | Suresh Kumar   | 1970-12-01 | Male   | 9876543218   | suresh.kumar@gmail.com   | 31 Bhaktinagar, Rajkot       | 2023-10-02        |
+|         10 | Divya Solanki  | 1998-06-11 | Female | 9876543219   | divya.solanki@gmail.com  | 77 Kothariya Road, Rajkot    | 2026-04-21        |
+|         11 | Manish Parmar  | 1982-03-28 | Male   | 9876543220   | manish.parmar@gmail.com  | 19 Jawahar Road, Rajkot      | 2024-02-09        |
+|         12 | Riya Jani      | 2002-10-05 | Female | 9876543221   | riya.jani@gmail.com      | 52 Amin Marg, Rajkot         | 2025-12-18        |
+|         13 | Harsh Vora     | 1996-02-14 | Male   | 9876543222   | harsh.vora@gmail.com     | 3 Sadhu Vaswani Road, Rajkot | 2023-04-27        |
+|         14 | Kavita Chauhan | 1975-08-08 | Female | 9876543223   | kavita.chauhan@gmail.com | 88 Mavdi Road, Rajkot        | 2026-09-11        |
+|         15 | Nilesh Pandya  | 1980-05-30 | Male   | 9876543224   | nilesh.pandya@gmail.com  | 41 Limda Chowk, Rajkot       | 2025-06-24        |
+|         16 | Sneha Kapadia  | 1991-12-12 | Female | 9876543225   | sneha.kapadia@gmail.com  | 26 Jubilee Garden, Rajkot    | 2024-08-03        |
+|         17 | Rohan Gohil    | 1999-07-07 | Male   | 9876543226   | rohan.gohil@gmail.com    | 10 Ring Road, Rajkot         | 2023-12-15        |
+|         18 | Meera Bhatt    | 1987-01-20 | Female | 9876543227   | meera.bhatt@gmail.com    | 64 Indira Circle, Rajkot     | 2026-01-19        |
+|         19 | Deepak Raval   | 1965-09-15 | Male   | 9876543228   | deepak.raval@gmail.com   | 35 Panchnath Road, Rajkot    | 2025-01-30        |
+|         20 | Isha Dave      | 2004-03-03 | Female | 9876543229   | isha.dave@gmail.com      | 72 Aji Dam Road, Rajkot      | 2024-10-26        |
++------------+----------------+------------+--------+--------------+--------------------------+------------------------------+-------------------+
+
+
+Doctors :
+=========
+
+INSERT INTO Doctors (Doctor_id, Name, Specialization, Phone_Number, Email, Available_days, Consultation_fee) VALUES
+(1, 'Dr. Ramesh Mehta', 'Cardiology', '9898012345', 'ramesh.mehta@hospital.com', '2026-12-07', 800),
+(2, 'Dr. Sunita Patel', 'Pediatrics', '9898012346', 'sunita.patel@hospital.com', '2026-12-08', 500),
+(3, 'Dr. Arjun Shah', 'Orthopedics', '9898012347', 'arjun.shah@hospital.com', '2026-12-09', 700),
+(4, 'Dr. Kavita Joshi', 'Dermatology', '9898012348', 'kavita.joshi@hospital.com', '2026-12-10', 600),
+(5, 'Dr. Nikhil Desai', 'Neurology', '9898012349', 'nikhil.desai@hospital.com', '2026-12-11', 1100),
+(6, 'Dr. Pallavi Trivedi', 'Gynecology', '9898012350', 'pallavi.trivedi@hospital.com', '2026-12-12', 1750),
+(7, 'Dr. Hitesh Vora', 'ENT', '9898012351', 'hitesh.vora@hospital.com', '2026-12-14', 550),
+(8, 'Dr. Meena Raval', 'General Medicine', '9898012352', 'meena.raval@hospital.com', '2026-12-15', 400);
+
+
+mysql> SELECT * FROM Doctors;
++-----------+---------------------+------------------+--------------+------------------------------+----------------+------------------+
+| Doctor_id | Name                | Specialization   | Phone_Number | Email                        | Available_days | Consultation_fee |
++-----------+---------------------+------------------+--------------+------------------------------+----------------+------------------+
+|         1 | Dr. Ramesh Mehta    | Cardiology       | 9898012345   | ramesh.mehta@hospital.com    | 2026-12-07     |              800 |
+|         2 | Dr. Sunita Patel    | Pediatrics       | 9898012346   | sunita.patel@hospital.com    | 2026-12-08     |              500 |
+|         3 | Dr. Arjun Shah      | Orthopedics      | 9898012347   | arjun.shah@hospital.com      | 2026-12-09     |              700 |
+|         4 | Dr. Kavita Joshi    | Dermatology      | 9898012348   | kavita.joshi@hospital.com    | 2026-12-10     |              600 |
+|         5 | Dr. Nikhil Desai    | Neurology        | 9898012349   | nikhil.desai@hospital.com    | 2026-12-11     |             1100 |
+|         6 | Dr. Pallavi Trivedi | Gynecology       | 9898012350   | pallavi.trivedi@hospital.com | 2026-12-12     |             1750 |
+|         7 | Dr. Hitesh Vora     | ENT              | 9898012351   | hitesh.vora@hospital.com     | 2026-12-14     |              550 |
+|         8 | Dr. Meena Raval     | General Medicine | 9898012352   | meena.raval@hospital.com     | 2026-12-15     |              400 |
++-----------+---------------------+------------------+--------------+------------------------------+----------------+------------------+
+
+
+Appointments :
+==============
+
+mysql> INSERT INTO Appointments (Appointment_id, Patient_id, Doctor_id, Appointment_date, Status) VALUES
+    -> (1, 1, 1, '2025-04-10', 'Completed'),
+    -> (2, 2, 2, '2023-08-05', 'Completed'),
+    -> (3, 3, 3, '2026-03-12', 'Completed'),
+    -> (4, 4, 4, '2024-06-18', 'Completed'),
+    -> (5, 5, 5, '2023-02-20', 'Cancelled'),
+    -> (6, 6, 6, '2026-07-15', 'Completed'),
+    -> (7, 7, 7, '2025-10-09', 'Completed'),
+    -> (8, 8, 8, '2024-12-02', 'Completed'),
+    -> (9, 9, 1, '2023-11-14', 'Completed'),
+    -> (10, 10, 2, '2026-05-06', 'Cancelled'),
+    -> (11, 11, 3, '2024-03-22', 'Completed'),
+    -> (12, 12, 4, '2026-01-10', 'Completed'),
+    -> (13, 13, 5, '2023-05-17', 'Completed'),
+    -> (14, 14, 6, '2026-10-08', 'Completed'),
+    -> (15, 15, 7, '2025-07-21', 'Cancelled'),
+    -> (16, 16, 8, '2024-09-12', 'Completed'),
+    -> (17, 17, 1, '2024-01-08', 'Completed'),
+    -> (18, 18, 2, '2026-02-25', 'Completed'),
+    -> (19, 19, 3, '2025-02-14', 'Scheduled'),
+    -> (20, 20, 4, '2026-12-09', 'Scheduled');
+
+
+mysql> SELECT * FROM Appointments;
++----------------+------------+-----------+------------------+-----------+
+| Appointment_id | Patient_id | Doctor_id | Appointment_date | Status    |
++----------------+------------+-----------+------------------+-----------+
+|              1 |          1 |         1 | 2025-04-10       | Completed |
+|              2 |          2 |         2 | 2023-08-05       | Completed |
+|              3 |          3 |         3 | 2026-03-12       | Completed |
+|              4 |          4 |         4 | 2024-06-18       | Completed |
+|              5 |          5 |         5 | 2023-02-20       | Cancelled |
+|              6 |          6 |         6 | 2026-07-15       | Completed |
+|              7 |          7 |         7 | 2025-10-09       | Completed |
+|              8 |          8 |         8 | 2024-12-02       | Completed |
+|              9 |          9 |         1 | 2023-11-14       | Completed |
+|             10 |         10 |         2 | 2026-05-06       | Cancelled |
+|             11 |         11 |         3 | 2024-03-22       | Completed |
+|             12 |         12 |         4 | 2026-01-10       | Completed |
+|             13 |         13 |         5 | 2023-05-17       | Completed |
+|             14 |         14 |         6 | 2026-10-08       | Completed |
+|             15 |         15 |         7 | 2025-07-21       | Cancelled |
+|             16 |         16 |         8 | 2024-09-12       | Completed |
+|             17 |         17 |         1 | 2024-01-08       | Completed |
+|             18 |         18 |         2 | 2026-02-25       | Completed |
+|             19 |         19 |         3 | 2025-02-14       | Scheduled |
+|             20 |         20 |         4 | 2026-12-09       | Scheduled |
++----------------+------------+-----------+------------------+-----------+
+
+Billing :
+=========
+
+mysql> INSERT INTO Billing (Invoice_id, Patient_id, Appointment_id, Amount, Payment_Status, Payment_date) VALUES
+    -> (1, 1, 1, 800, 'Paid', '2025-04-10'),
+    -> (2, 2, 2, 500, 'Paid', '2023-08-05'),
+    -> (4, 4, 4, 600, 'Paid', '2024-06-18'),
+    -> (5, 5, 5, 0, 'Cancelled', NULL),
+    -> (7, 7, 7, 550, 'Paid', '2025-10-09'),
+    -> (8, 8, 8, 400, 'Paid', '2024-12-02'),
+    -> (9, 9, 9, 800, 'Paid', '2023-11-14'),
+    -> (11, 11, 11, 700, 'Paid', '2024-03-22'),
+    -> (12, 12, 12, 600, 'Paid', '2026-01-10'),
+    -> (13, 13, 13, 1000, 'Paid', '2023-05-17'),
+    -> (15, 15, 15, 0, 'Cancelled', NULL),
+    -> (16, 16, 16, 400, 'Paid', '2024-09-12'),
+    -> (17, 17, 17, 800, 'Paid', '2024-01-08'),
+    -> (19, 19, 19, 700, 'Paid', '2025-02-14'),
+    -> (20, 20, 20, 600, 'Pending', NULL);
+
+
+mysql> SELECT * FROM Billing;
++------------+------------+----------------+--------+----------------+--------------+
+| Invoice_id | Patient_id | Appointment_id | Amount | Payment_Status | Payment_date |
++------------+------------+----------------+--------+----------------+--------------+
+|          1 |          1 |              1 |    800 | Paid           | 2025-04-10   |
+|          2 |          2 |              2 |    500 | Paid           | 2023-08-05   |
+|          4 |          4 |              4 |    600 | Paid           | 2024-06-18   |
+|          7 |          7 |              7 |    550 | Paid           | 2025-10-09   |
+|          8 |          8 |              8 |    400 | Paid           | 2024-12-02   |
+|          9 |          9 |              9 |    800 | Paid           | 2023-11-14   |
+|         11 |         11 |             11 |    700 | Paid           | 2024-03-22   |
+|         12 |         12 |             12 |    600 | Paid           | 2026-01-10   |
+|         13 |         13 |             13 |   1000 | Paid           | 2023-05-17   |
+|         15 |         15 |             15 |      0 | Cancelled      | NULL         |
+|         16 |         16 |             16 |    400 | Paid           | 2024-09-12   |
+|         17 |         17 |             17 |    800 | Paid           | 2024-01-08   |
+|         19 |         19 |             19 |    700 | Paid           | 2025-02-14   |
+|         20 |         20 |             20 |    600 | Pending        | NULL         |
++------------+------------+----------------+--------+----------------+--------------+
+
+Medical_Records :
+=================
+
+INSERT INTO Medical_Records (record_id, patient_id, doctor_id, diagnosis, prescription, treatment_date) VALUES
+(1, 1, 1, 'High Blood Pressure', 'Amlodipine 5mg once daily; reduce salt intake; follow-up in 1 month', '2025-04-10'),
+(2, 2, 2, 'Viral Fever', 'Paracetamol 500mg twice daily for 3 days; plenty of fluids and rest', '2023-08-05'),
+(3, 4, 4, 'Skin Allergy', 'Cetirizine 10mg at night for 5 days; calamine lotion twice daily', '2024-06-18'),
+(4, 7, 7, 'Sinusitis', 'Amoxicillin 500mg thrice daily for 5 days; steam inhalation twice daily', '2025-10-09'),
+(5, 8, 8, 'Seasonal Flu', 'Paracetamol 500mg when needed; Vitamin C once daily; rest for 3 days', '2024-12-02'),
+(6, 9, 1, 'Chest Pain (Angina)', 'Aspirin 75mg once daily; Atorvastatin 10mg at night; avoid heavy exercise', '2023-11-14'),
+(7, 11, 3, 'Knee Pain', 'Diclofenac gel twice daily; Calcium 500mg once daily; physiotherapy', '2024-03-22'),
+(8, 12, 4, 'Acne', 'Clindamycin gel at night; gentle face wash twice daily; avoid oily food', '2026-01-10'),
+(9, 13, 5, 'Migraine', 'Sumatriptan 50mg at onset of headache; avoid screen time; sleep 8 hours', '2023-05-17'),
+(10, 16, 8, 'Type 2 Diabetes', 'Metformin 500mg twice daily; low sugar diet; blood sugar test after 2 weeks', '2024-09-12'),
+(11, 17, 1, 'High Cholesterol', 'Rosuvastatin 10mg at night; low fat diet; lipid test after 3 months', '2024-01-08'),
+(12, 19, 3, 'Fractured Wrist', 'Plaster cast for 4 weeks; Ibuprofen 400mg twice daily for 5 days; X-ray follow-up', '2025-02-14');
+
+
+mysql> SELECT * FROM  Medical_Records;
++-----------+------------+-----------+---------------------+-----------------------------------------------------------------------------------+----------------+
+| Record_id | Patient_id | Doctor_id | Diagnosis           | Prescription                                                                      | Treatment_date |
++-----------+------------+-----------+---------------------+-----------------------------------------------------------------------------------+----------------+
+|         1 |          1 |         1 | High Blood Pressure | Amlodipine 5mg once daily; reduce salt intake; follow-up in 1 month               | 2025-04-10     |
+|         2 |          2 |         2 | Viral Fever         | Paracetamol 500mg twice daily for 3 days; plenty of fluids and rest               | 2023-08-05     |
+|         3 |          4 |         4 | Skin Allergy        | Cetirizine 10mg at night for 5 days; calamine lotion twice daily                  | 2024-06-18     |
+|         4 |          7 |         7 | Sinusitis           | Amoxicillin 500mg thrice daily for 5 days; steam inhalation twice daily           | 2025-10-09     |
+|         5 |          8 |         8 | Seasonal Flu        | Paracetamol 500mg when needed; Vitamin C once daily; rest for 3 days              | 2024-12-02     |
+|         6 |          9 |         1 | Chest Pain (Angina) | Aspirin 75mg once daily; Atorvastatin 10mg at night; avoid heavy exercise         | 2023-11-14     |
+|         7 |         11 |         3 | Knee Pain           | Diclofenac gel twice daily; Calcium 500mg once daily; physiotherapy               | 2024-03-22     |
+|         8 |         12 |         4 | Acne                | Clindamycin gel at night; gentle face wash twice daily; avoid oily food           | 2026-01-10     |
+|         9 |         13 |         5 | Migraine            | Sumatriptan 50mg at onset of headache; avoid screen time; sleep 8 hours           | 2023-05-17     |
+|        10 |         16 |         8 | Type 2 Diabetes     | Metformin 500mg twice daily; low sugar diet; blood sugar test after 2 weeks       | 2024-09-12     |
+|        11 |         17 |         1 | High Cholesterol    | Rosuvastatin 10mg at night; low fat diet; lipid test after 3 months               | 2024-01-08     |
+|        12 |         19 |         3 | Fractured Wrist     | Plaster cast for 4 weeks; Ibuprofen 400mg twice daily for 5 days; X-ray follow-up | 2025-02-14     |
++-----------+------------+-----------+---------------------+-----------------------------------------------------------------------------------+----------------+
+
+
+Departments :
+=============
+
+INSERT INTO Departments (department_id, department_name) VALUES
+(1, 'Cardiology'),
+(2, 'Pediatrics'),
+(3, 'Orthopedics'),
+(4, 'Dermatology'),
+(5, 'Neurology'),
+(6, 'Gynecology'),
+(7, 'ENT'),
+(8, 'General Medicine');
+
+
+mysql> SELECT * FROM Departments;
++---------------+------------------+
+| Department_id | Department_Name  |
++---------------+------------------+
+|             1 | Cardiology       |
+|             2 | Pediatrics       |
+|             3 | Orthopedics      |
+|             4 | Dermatology      |
+|             5 | Neurology        |
+|             6 | Gynecology       |
+|             7 | ENT              |
+|             8 | General Medicine |
++---------------+------------------+
+
+Doctors Department :
+====================
+
+
+mysql> INSERT INTO Doctor_Department (doctor_id, department_id) VALUES
+    -> (1, 1),
+    -> (2, 2),
+    -> (3, 3),
+    -> (4, 4),
+    -> (5, 5),
+    -> (6, 6),
+    -> (7, 7),
+    -> (8, 8);
+
+
+mysql> SELECT * FROM Doctor_Department;
++-----------+---------------+
+| Doctor_id | Department_id |
++-----------+---------------+
+|         1 |             1 |
+|         2 |             2 |
+|         3 |             3 |
+|         4 |             4 |
+|         5 |             5 |
+|         6 |             6 |
+|         7 |             7 |
+|         8 |             8 |
++-----------+---------------+
+
+-----------------------------------------------------------------------------------------
+
+mysql> UPDATE Patients SET Address = 'Kalpvan c-2 1205,Korat chowk,Rajkot' WHERE Patient_id = 9;
+
+-----------------------------------------------------------------------------------------
+
+mysql>  DELETE FROM Appointments WHERE MONTH(CURDATE()) - MONTH(Appointment_date) > 6 AND Status = "Cancelled";
+
+
+mysql> SELECT * FROM Appointments;
++----------------+------------+-----------+------------------+-----------+
+| Appointment_id | Patient_id | Doctor_id | Appointment_date | Status    |
++----------------+------------+-----------+------------------+-----------+
+|              1 |          1 |         1 | 2025-04-10       | Completed |
+|              2 |          2 |         2 | 2023-08-05       | Completed |
+|              3 |          3 |         3 | 2026-03-12       | Completed |
+|              4 |          4 |         4 | 2024-06-18       | Completed |
+|              6 |          6 |         6 | 2026-07-15       | Completed |
+|              7 |          7 |         7 | 2025-10-09       | Completed |
+|              8 |          8 |         8 | 2024-12-02       | Completed |
+|              9 |          9 |         1 | 2023-11-14       | Completed |
+|             11 |         11 |         3 | 2024-03-22       | Completed |
+|             12 |         12 |         4 | 2026-01-10       | Completed |
+|             13 |         13 |         5 | 2023-05-17       | Completed |
+|             14 |         14 |         6 | 2026-10-08       | Completed |
+|             15 |         15 |         7 | 2025-07-21       | Cancelled |
+|             16 |         16 |         8 | 2024-09-12       | Completed |
+|             17 |         17 |         1 | 2024-01-08       | Completed |
+|             18 |         18 |         2 | 2026-02-25       | Completed |
+|             19 |         19 |         3 | 2025-02-14       | Scheduled |
+|             20 |         20 |         4 | 2026-12-09       | Scheduled |
++----------------+------------+-----------+------------------+-----------+
+
+=========================================================================================
+
+ 
+2.
+
+-----------------------------------------------------------------------------------------
+
+mysql> SELECT * FROM Patients WHERE YEAR(Registration_date) = 2025;
++------------+---------------+------------+--------+--------------+-------------------------+---------------------------+-------------------+
+| Patient_id | Name          | DOB        | Gender | Phone_Number | Email                   | Address                   | Registration_date |
++------------+---------------+------------+--------+--------------+-------------------------+---------------------------+-------------------+
+|          1 | Rahul Sharma  | 1990-05-14 | Male   | 9876543210   | rahul.sharma@gmail.com  | 12 MG Road, Rajkot        | 2025-03-12        |
+|          7 | Karan Trivedi | 1988-09-09 | Male   | 9876543216   | karan.trivedi@gmail.com | 90 Gondal Road, Rajkot    | 2025-09-05        |
+|         12 | Riya Jani     | 2002-10-05 | Female | 9876543221   | riya.jani@gmail.com     | 52 Amin Marg, Rajkot      | 2025-12-18        |
+|         15 | Nilesh Pandya | 1980-05-30 | Male   | 9876543224   | nilesh.pandya@gmail.com | 41 Limda Chowk, Rajkot    | 2025-06-24        |
+|         19 | Deepak Raval  | 1965-09-15 | Male   | 9876543228   | deepak.raval@gmail.com  | 35 Panchnath Road, Rajkot | 2025-01-30        |
++------------+---------------+------------+--------+--------------+-------------------------+---------------------------+-------------------+
+
+-----------------------------------------------------------------------------------------
+
+mysql> SELECT * FROM Billing ORDER BY Amount DESC LIMIT 5;
++------------+------------+----------------+--------+----------------+--------------+
+| Invoice_id | Patient_id | Appointment_id | Amount | Payment_Status | Payment_date |
++------------+------------+----------------+--------+----------------+--------------+
+|         13 |         13 |             13 |   1000 | Paid           | 2023-05-17   |
+|          1 |          1 |              1 |    800 | Paid           | 2025-04-10   |
+|          9 |          9 |              9 |    800 | Paid           | 2023-11-14   |
+|         17 |         17 |             17 |    800 | Paid           | 2024-01-08   |
+|         11 |         11 |             11 |    700 | Paid           | 2024-03-22   |
++------------+------------+----------------+--------+----------------+--------------+
+
+-----------------------------------------------------------------------------------------
+
+mysql> SELECT * FROM Doctors WHERE Consultation_fee > 1000;
++-----------+---------------------+----------------+--------------+------------------------------+----------------+------------------+
+| Doctor_id | Name                | Specialization | Phone_Number | Email                        | Available_days | Consultation_fee |
++-----------+---------------------+----------------+--------------+------------------------------+----------------+------------------+
+|         5 | Dr. Nikhil Desai    | Neurology      | 9898012349   | nikhil.desai@hospital.com    | 2026-12-11     |             1100 |
+|         6 | Dr. Pallavi Trivedi | Gynecology     | 9898012350   | pallavi.trivedi@hospital.com | 2026-12-12     |             1750 |
++-----------+---------------------+----------------+--------------+------------------------------+----------------+------------------+
+
+
+=========================================================================================
+
+3.
+
+mysql> SELECT * FROM Appointments WHERE Status = "Scheduled" AND Doctor_id = 3;
++----------------+------------+-----------+------------------+-----------+
+| Appointment_id | Patient_id | Doctor_id | Appointment_date | Status    |
++----------------+------------+-----------+------------------+-----------+
+|             19 |         19 |         3 | 2025-02-14       | Scheduled |
++----------------+------------+-----------+------------------+-----------+
+
+-----------------------------------------------------------------------------------------
+
+mysql> SELECT * FROM Doctors WHERE Specialization = "Cardiology" OR Specialization = "Neurology";
++-----------+------------------+----------------+--------------+---------------------------+----------------+------------------+
+| Doctor_id | Name             | Specialization | Phone_Number | Email                     | Available_days | Consultation_fee |
++-----------+------------------+----------------+--------------+---------------------------+----------------+------------------+
+|         1 | Dr. Ramesh Mehta | Cardiology     | 9898012345   | ramesh.mehta@hospital.com | 2026-12-07     |              800 |
+|         5 | Dr. Nikhil Desai | Neurology      | 9898012349   | nikhil.desai@hospital.com | 2026-12-11     |             1100 |
++-----------+------------------+----------------+--------------+---------------------------+----------------+------------------+
+
+-----------------------------------------------------------------------------------------
+
+mysql> SELECT * FROM Patients
+    -> WHERE Patient_id NOT IN (
+    -> SELECT Patient_id FROM Appointments
+    -> WHERE Appointment_date >= DATE_SUB(CURDATE(), INTERVAL 1 YEAR)
+    -> AND Appointment_date <= CURDATE()
+    -> );
++------------+---------------+------------+--------+--------------+-------------------------+-------------------------------------+-------------------+
+| Patient_id | Name          | DOB        | Gender | Phone_Number | Email                   | Address                             | Registration_date |
++------------+---------------+------------+--------+--------------+-------------------------+-------------------------------------+-------------------+
+|          1 | Rahul Sharma  | 1990-05-14 | Male   | 9876543210   | rahul.sharma@gmail.com  | 12 MG Road, Rajkot                  | 2025-03-12        |
+|          2 | Priya Patel   | 1995-08-22 | Female | 9876543211   | priya.patel@gmail.com   | 45 Kalawad Road, Rajkot             | 2023-07-19        |
+|          4 | Neha Mehta    | 1992-11-30 | Female | 9876543213   | neha.mehta@gmail.com    | 23 University Road, Rajkot          | 2024-05-23        |
+|          5 | Vikram Joshi  | 1978-07-19 | Male   | 9876543214   | vikram.joshi@gmail.com  | 67 Yagnik Road, Rajkot              | 2023-01-14        |
+|          7 | Karan Trivedi | 1988-09-09 | Male   | 9876543216   | karan.trivedi@gmail.com | 90 Gondal Road, Rajkot              | 2025-09-05        |
+|          8 | Pooja Rathod  | 1993-04-17 | Female | 9876543217   | pooja.rathod@gmail.com  | 5 Nana Mava Road, Rajkot            | 2024-11-17        |
+|          9 | Suresh Kumar  | 1970-12-01 | Male   | 9876543218   | suresh.kumar@gmail.com  | Kalpvan c-2 1205,Korat chowk,Rajkot | 2023-10-02        |
+|         10 | Divya Solanki | 1998-06-11 | Female | 9876543219   | divya.solanki@gmail.com | 77 Kothariya Road, Rajkot           | 2026-04-21        |
+|         11 | Manish Parmar | 1982-03-28 | Male   | 9876543220   | manish.parmar@gmail.com | 19 Jawahar Road, Rajkot             | 2024-02-09        |
+|         13 | Harsh Vora    | 1996-02-14 | Male   | 9876543222   | harsh.vora@gmail.com    | 3 Sadhu Vaswani Road, Rajkot        | 2023-04-27        |
+|         15 | Nilesh Pandya | 1980-05-30 | Male   | 9876543224   | nilesh.pandya@gmail.com | 41 Limda Chowk, Rajkot              | 2025-06-24        |
+|         16 | Sneha Kapadia | 1991-12-12 | Female | 9876543225   | sneha.kapadia@gmail.com | 26 Jubilee Garden, Rajkot           | 2024-08-03        |
+|         17 | Rohan Gohil   | 1999-07-07 | Male   | 9876543226   | rohan.gohil@gmail.com   | 10 Ring Road, Rajkot                | 2023-12-15        |
+|         19 | Deepak Raval  | 1965-09-15 | Male   | 9876543228   | deepak.raval@gmail.com  | 35 Panchnath Road, Rajkot           | 2025-01-30        |
+|         20 | Isha Dave     | 2004-03-03 | Female | 9876543229   | isha.dave@gmail.com     | 72 Aji Dam Road, Rajkot             | 2024-10-26        |
++------------+---------------+------------+--------+--------------+-------------------------+-------------------------------------+-------------------+
+
+=========================================================================================
+
+4.
+
+mysql> SELECT * FROM Doctors ORDER BY Specialization ;
++-----------+---------------------+------------------+--------------+------------------------------+----------------+------------------+
+| Doctor_id | Name                | Specialization   | Phone_Number | Email                        | Available_days | Consultation_fee |
++-----------+---------------------+------------------+--------------+------------------------------+----------------+------------------+
+|         1 | Dr. Ramesh Mehta    | Cardiology       | 9898012345   | ramesh.mehta@hospital.com    | 2026-12-07     |              800 |
+|         4 | Dr. Kavita Joshi    | Dermatology      | 9898012348   | kavita.joshi@hospital.com    | 2026-12-10     |              600 |
+|         7 | Dr. Hitesh Vora     | ENT              | 9898012351   | hitesh.vora@hospital.com     | 2026-12-14     |              550 |
+|         8 | Dr. Meena Raval     | General Medicine | 9898012352   | meena.raval@hospital.com     | 2026-12-15     |              400 |
+|         6 | Dr. Pallavi Trivedi | Gynecology       | 9898012350   | pallavi.trivedi@hospital.com | 2026-12-12     |             1750 |
+|         5 | Dr. Nikhil Desai    | Neurology        | 9898012349   | nikhil.desai@hospital.com    | 2026-12-11     |             1100 |
+|         3 | Dr. Arjun Shah      | Orthopedics      | 9898012347   | arjun.shah@hospital.com      | 2026-12-09     |              700 |
+|         2 | Dr. Sunita Patel    | Pediatrics       | 9898012346   | sunita.patel@hospital.com    | 2026-12-08     |              500 |
++-----------+---------------------+------------------+--------------+------------------------------+----------------+------------------+
+
+-----------------------------------------------------------------------------------------
+
+mysql> SELECT D.Name,A.Doctor_id,COUNT(Patient_id) AS Patients FROM Doctors AS D
+    -> JOIN
+    -> Appointments AS A
+    -> ON D.Doctor_id = A.Doctor_id
+    -> GROUP BY D.Name,A.Doctor_id ;
++---------------------+-----------+----------+
+| Name                | Doctor_id | Patients |
++---------------------+-----------+----------+
+| Dr. Ramesh Mehta    |         1 |        3 |
+| Dr. Sunita Patel    |         2 |        2 |
+| Dr. Arjun Shah      |         3 |        3 |
+| Dr. Kavita Joshi    |         4 |        3 |
+| Dr. Nikhil Desai    |         5 |        1 |
+| Dr. Pallavi Trivedi |         6 |        2 |
+| Dr. Hitesh Vora     |         7 |        2 |
+| Dr. Meena Raval     |         8 |        2 |
++---------------------+-----------+----------+
+
+-----------------------------------------------------------------------------------------
+
+mysql> SELECT DEP.Department_Name,SUM(B.AMOUNT) FROM Departments AS DEP
+    -> JOIN
+    -> Doctor_Department AS DD
+    -> ON DEP.Department_id = DD.Department_id
+    -> JOIN
+    -> Appointments AS A
+    -> ON DD.Doctor_id = A.Doctor_id
+    -> JOIN
+    -> Billing AS B
+    -> ON A.Appointment_id = B.Appointment_id
+    -> WHERE B.Payment_Status = 'Paid'
+    -> GROUP BY DEP.Department_Name;
++------------------+---------------+
+| Department_Name  | SUM(B.AMOUNT) |
++------------------+---------------+
+| Cardiology       |          2400 |
+| Pediatrics       |           500 |
+| Dermatology      |          1800 |
+| ENT              |           550 |
+| General Medicine |           800 |
+| Orthopedics      |          1400 |
+| Neurology        |          1000 |
++------------------+---------------+
+
+
+=========================================================================================
+
+
+5.
+
+mysql> SELECT SUM(AMOUNT) AS Total_Revenue FROM Billing WHERE Payment_Status = 'Paid';
++---------------+
+| Total_Revenue |
++---------------+
+|          7850 |
++---------------+
+
+-----------------------------------------------------------------------------------------
+
+mysql>  SELECT D.Name,A.Doctor_id,COUNT(Patient_id) AS Patients FROM Doctors AS D
+    -> JOIN
+    -> Appointments AS A
+    -> ON D.Doctor_id = A.Doctor_id
+    -> GROUP BY D.Name,A.Doctor_id
+    -> ORDER BY COUNT(Patient_id) DESC
+    -> LIMIT 1;
++------------------+-----------+----------+
+| Name             | Doctor_id | Patients |
++------------------+-----------+----------+
+| Dr. Ramesh Mehta |         1 |        3 |
++------------------+-----------+----------+
+
+-----------------------------------------------------------------------------------------
+
+mysql> SELECT AVG(Consultation_fee) AS AVG_FEE FROM Doctors;
++----------+
+| AVG_FEE  |
++----------+
+| 800.0000 |
++----------+
+
+=========================================================================================
+
+6.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
