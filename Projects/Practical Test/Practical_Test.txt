@@ -1,6 +1,11 @@
 Practical Test :
 ================
 
+mysql> CREATE DATABASE PRACTICAL_TEST;
+
+mysql> USE PRACTICAL_TEST;
+Database changed
+
 
 Tables :
 ========
@@ -20,13 +25,6 @@ mysql> CREATE TABLE Patients (
     -> );
 
 
-
-
-
-
-
-
-
 2. Doctors :
 ------------
 
@@ -39,20 +37,6 @@ mysql> CREATE TABLE Doctors (
     -> Available_days DATE,
     -> Consultation_fee INT
     -> );
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 3. Appointments :
@@ -71,19 +55,6 @@ mysql> CREATE TABLE Appointments (
     -> ON UPDATE CASCADE
     -> ON DELETE CASCADE
     -> );
-Query OK, 0 rows affected (1.077 sec)
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 4. Medical Records :
@@ -105,13 +76,6 @@ mysql> CREATE TABLE Medical_Records (
     -> );
 
 
-
-
-
-
-
-
-
 5. Billing :
 ------------
 
@@ -131,14 +95,6 @@ mysql> CREATE TABLE Billing (
     -> );
 
 
-
-
-
-
-
-
-
-
 6. Departments :
 ----------------
 
@@ -146,9 +102,6 @@ mysql> CREATE TABLE Departments (
     -> Department_id INT PRIMARY KEY,
     -> Department_Name VARCHAR(50)
     -> );
-
-
-
 
 
 7. Doctor Department :
@@ -164,8 +117,6 @@ mysql> CREATE TABLE Doctor_Department (
     -> ON UPDATE CASCADE
     -> ON DELETE CASCADE
     -> );
-
-
 
 
 Tasks :
@@ -413,9 +364,9 @@ mysql> SELECT * FROM Departments;
 |             8 | General Medicine |
 +---------------+------------------+
 
+
 Doctors Department :
 ====================
-
 
 mysql> INSERT INTO Doctor_Department (doctor_id, department_id) VALUES
     -> (1, 1),
@@ -671,22 +622,626 @@ mysql> SELECT AVG(Consultation_fee) AS AVG_FEE FROM Doctors;
 
 6.
 
+Connected with Patient_id and Doctor_id
+---------------------------------------
+
+mysql> DESCRIBE Patients;
++-------------------+--------------+------+-----+---------+-------+
+| Field             | Type         | Null | Key | Default | Extra |
++-------------------+--------------+------+-----+---------+-------+
+| Patient_id        | int          | NO   | PRI | NULL    |       |
+| Name              | varchar(50)  | YES  |     | NULL    |       |
+| DOB               | date         | YES  |     | NULL    |       |
+| Gender            | varchar(10)  | YES  |     | NULL    |       |
+| Phone_Number      | varchar(12)  | YES  |     | NULL    |       |
+| Email             | varchar(100) | YES  |     | NULL    |       |
+| Address           | varchar(200) | YES  |     | NULL    |       |
+| Registration_date | date         | YES  |     | NULL    |       |
++-------------------+--------------+------+-----+---------+-------+
+
+mysql> DESCRIBE Doctors;
++------------------+--------------+------+-----+---------+-------+
+| Field            | Type         | Null | Key | Default | Extra |
++------------------+--------------+------+-----+---------+-------+
+| Doctor_id        | int          | NO   | PRI | NULL    |       |
+| Name             | varchar(50)  | YES  |     | NULL    |       |
+| Specialization   | varchar(50)  | YES  |     | NULL    |       |
+| Phone_Number     | varchar(12)  | YES  |     | NULL    |       |
+| Email            | varchar(100) | YES  |     | NULL    |       |
+| Available_days   | date         | YES  |     | NULL    |       |
+| Consultation_fee | int          | YES  |     | NULL    |       |
++------------------+--------------+------+-----+---------+-------+
+
+mysql> DESCRIBE Medical_Records;
++----------------+--------------+------+-----+---------+-------+
+| Field          | Type         | Null | Key | Default | Extra |
++----------------+--------------+------+-----+---------+-------+
+| Record_id      | int          | NO   | PRI | NULL    |       |
+| Patient_id     | int          | YES  | MUL | NULL    |       |
+| Doctor_id      | int          | YES  | MUL | NULL    |       |
+| Diagnosis      | varchar(100) | YES  |     | NULL    |       |
+| Prescription   | varchar(100) | YES  |     | NULL    |       |
+| Treatment_date | date         | YES  |     | NULL    |       |
++----------------+--------------+------+-----+---------+-------+
+
+Invaild Record Entry:
+---------------------
+
+mysql> INSERT INTO Medical_Records  VALUES (3, 1, 9999, 'Cold', 'Cetirizine', '2026-12-06');
+ERROR 1452 (23000): Cannot add or update a child row: a foreign key constraint fails (`practical_test`.`medical_records`, CONSTRAINT `medical_records_ibfk_2` FOREIGN KEY (`Doctor_id`) REFERENCES `doctors` (`Doctor_id`) ON DELETE CASCADE ON UPDATE CASCADE)
 
 
+-----------------------------------------------------------------------------------------
+
+Connected with Appointment_id :
+-------------------------------
+
+mysql> DESCRIBE Appointments;
++------------------+-------------+------+-----+---------+-------+
+| Field            | Type        | Null | Key | Default | Extra |
++------------------+-------------+------+-----+---------+-------+
+| Appointment_id   | int         | NO   | PRI | NULL    |       |
+| Patient_id       | int         | YES  | MUL | NULL    |       |
+| Doctor_id        | int         | YES  | MUL | NULL    |       |
+| Appointment_date | date        | YES  |     | NULL    |       |
+| Status           | varchar(20) | YES  |     | NULL    |       |
++------------------+-------------+------+-----+---------+-------+
+
+mysql> DESCRIBE BILLING;
++----------------+-------------+------+-----+---------+-------+
+| Field          | Type        | Null | Key | Default | Extra |
++----------------+-------------+------+-----+---------+-------+
+| Invoice_id     | int         | NO   | PRI | NULL    |       |
+| Patient_id     | int         | YES  | MUL | NULL    |       |
+| Appointment_id | int         | YES  | MUL | NULL    |       |
+| Amount         | float       | YES  |     | NULL    |       |
+| Payment_Status | varchar(20) | YES  |     | NULL    |       |
+| Payment_date   | date        | YES  |     | NULL    |       |
++----------------+-------------+------+-----+---------+-------+
+
+Invaild Record Entry:
+---------------------
+
+mysql> INSERT INTO Billing VALUES (2, 1, 9999, 300, 'Pending', '2026-12-06');
+ERROR 1452 (23000): Cannot add or update a child row: a foreign key constraint fails (`practical_test`.`billing`, CONSTRAINT `billing_ibfk_2` FOREIGN KEY (`Appointment_id`) REFERENCES `appointments` (`Appointment_id`) ON DELETE CASCADE ON UPDATE CASCADE)
 
 
+=========================================================================================
+
+7.
+
+INNER JOIN :
+============
+
+mysql> SELECT D.Doctor_id,D.Name,DEP.Department_Name FROM Doctors AS D
+    -> INNER JOIN
+    -> Doctor_Department AS DD
+    -> ON D.Doctor_id = DD.Doctor_id
+    -> INNER JOIN
+    -> Departments AS DEP
+    -> ON DD.Department_id = DEP.Department_id;
++-----------+---------------------+------------------+
+| Doctor_id | Name                | Department_Name  |
++-----------+---------------------+------------------+
+|         1 | Dr. Ramesh Mehta    | Cardiology       |
+|         2 | Dr. Sunita Patel    | Pediatrics       |
+|         3 | Dr. Arjun Shah      | Orthopedics      |
+|         4 | Dr. Kavita Joshi    | Dermatology      |
+|         5 | Dr. Nikhil Desai    | Neurology        |
+|         6 | Dr. Pallavi Trivedi | Gynecology       |
+|         7 | Dr. Hitesh Vora     | ENT              |
+|         8 | Dr. Meena Raval     | General Medicine |
++-----------+---------------------+------------------+
 
 
+LEFT JOIN :
+===========
+
+mysql> SELECT P.Patient_id,P.Name,A.Appointment_id,A.Appointment_date,A.Status FROM Patients AS P
+    -> LEFT JOIN
+    -> Appointments AS A
+    -> ON P.Patient_id = A.Patient_id
+    -> WHERE A.Status = "Completed";
++------------+----------------+----------------+------------------+-----------+
+| Patient_id | Name           | Appointment_id | Appointment_date | Status    |
++------------+----------------+----------------+------------------+-----------+
+|          1 | Rahul Sharma   |              1 | 2025-04-10       | Completed |
+|          2 | Priya Patel    |              2 | 2023-08-05       | Completed |
+|          3 | Amit Shah      |              3 | 2026-03-12       | Completed |
+|          4 | Neha Mehta     |              4 | 2024-06-18       | Completed |
+|          6 | Anjali Desai   |              6 | 2026-07-15       | Completed |
+|          7 | Karan Trivedi  |              7 | 2025-10-09       | Completed |
+|          8 | Pooja Rathod   |              8 | 2024-12-02       | Completed |
+|          9 | Suresh Kumar   |              9 | 2023-11-14       | Completed |
+|         11 | Manish Parmar  |             11 | 2024-03-22       | Completed |
+|         12 | Riya Jani      |             12 | 2026-01-10       | Completed |
+|         13 | Harsh Vora     |             13 | 2023-05-17       | Completed |
+|         14 | Kavita Chauhan |             14 | 2026-10-08       | Completed |
+|         16 | Sneha Kapadia  |             16 | 2024-09-12       | Completed |
+|         17 | Rohan Gohil    |             17 | 2024-01-08       | Completed |
+|         18 | Meera Bhatt    |             18 | 2026-02-25       | Completed |
++------------+----------------+----------------+------------------+-----------+
 
 
+RIGHT JOIN :
+============
+
+mysql> SELECT A.Appointment_id,A.Patient_id,A.Appointment_date,B.Invoice_id,B.Payment_Status FROM Billing AS B
+    -> RIGHT JOIN
+    -> Appointments AS A
+    -> ON B.Appointment_id = A.Appointment_id
+    -> WHERE B.Payment_Status != "Paid" OR
+    -> B.Invoice_id IS NULL;
++----------------+------------+------------------+------------+----------------+
+| Appointment_id | Patient_id | Appointment_date | Invoice_id | Payment_Status |
++----------------+------------+------------------+------------+----------------+
+|              3 |          3 | 2026-03-12       |       NULL | NULL           |
+|              6 |          6 | 2026-07-15       |       NULL | NULL           |
+|             14 |         14 | 2026-10-08       |       NULL | NULL           |
+|             15 |         15 | 2025-07-21       |         15 | Cancelled      |
+|             18 |         18 | 2026-02-25       |       NULL | NULL           |
+|             20 |         20 | 2026-12-09       |         20 | Pending        |
++----------------+------------+------------------+------------+----------------+
 
 
+FULL OUTER JOIN :
+=================
+
+mysql> SELECT P.Patient_id,P.Name FROM Patients AS P
+    -> LEFT JOIN
+    -> Appointments AS A
+    -> ON P.Patient_id = A.Patient_id
+    -> WHERE A.Appointment_id IS NULL
+    ->
+    -> UNION
+    ->
+    -> SELECT P.Patient_id,P.Name FROM Patients AS P
+    -> RIGHT JOIN
+    -> Appointments AS A
+    -> ON P.Patient_id = A.Patient_id
+    -> WHERE P.Patient_id IS NULL;
++------------+---------------+
+| Patient_id | Name          |
++------------+---------------+
+|          5 | Vikram Joshi  |
+|         10 | Divya Solanki |
++------------+---------------+
 
 
+=========================================================================================
+
+8.
+
+mysql> SELECT D.Doctor_id,D.Name,COUNT(A.Patient_id) FROM Doctors AS D
+    -> JOIN
+    -> Appointments AS A
+    -> ON D.Doctor_id = A.Doctor_id
+    -> GROUP BY D.Doctor_id,D.Name
+    -> HAVING COUNT(A.Patient_id) > 50;
+Empty set (0.024 sec)
+
+-----------------------------------------------------------------------------------------
+
+mysql> SELECT P.Patient_id, P.Name, SUM(B.Amount) AS Total_Spent
+    -> FROM Patients AS P
+    -> JOIN Billing AS B
+    ->   ON P.Patient_id = B.Patient_id
+    -> WHERE B.Payment_Status = 'Paid'
+    -> GROUP BY P.Patient_id, P.Name
+    -> HAVING SUM(B.Amount) = (
+    ->     SELECT MAX(Total)
+    ->     FROM (
+    ->         SELECT SUM(Amount) AS Total
+    ->         FROM Billing
+    ->         WHERE Payment_Status = 'Paid'
+    ->         GROUP BY Patient_id
+    ->     ) AS T
+    -> );
++------------+------------+-------------+
+| Patient_id | Name       | Total_Spent |
++------------+------------+-------------+
+|         13 | Harsh Vora |        1000 |
++------------+------------+-------------+
+
+-----------------------------------------------------------------------------------------
+
+mysql> SELECT P.Patient_id,P.Name AS "Patient Name",D.Name AS "Doctor Name",D.Specialization FROM Patients AS P
+    -> JOIN
+    -> Appointments AS A
+    -> ON P.Patient_id = A.Patient_id
+    -> JOIN
+    -> Doctors AS D
+    -> ON A.Doctor_id = D.Doctor_id
+    -> WHERE D.Specialization = "Dermatology";
++------------+--------------+------------------+----------------+
+| Patient_id | Patient Name | Doctor Name      | Specialization |
++------------+--------------+------------------+----------------+
+|          4 | Neha Mehta   | Dr. Kavita Joshi | Dermatology    |
+|         12 | Riya Jani    | Dr. Kavita Joshi | Dermatology    |
+|         20 | Isha Dave    | Dr. Kavita Joshi | Dermatology    |
++------------+--------------+------------------+----------------+
+
+=========================================================================================
+
+9.
+
+mysql> SELECT MONTHNAME(Appointment_Date) AS "Month Name",COUNT(Appointment_id) AS "Total Appointments"
+    -> FROM Appointments
+    -> GROUP BY MONTH(Appointment_Date),MONTHNAME(Appointment_Date)
+    -> ORDER BY MONTH(Appointment_Date);
++------------+--------------------+
+| Month Name | Total Appointments |
++------------+--------------------+
+| January    |                  2 |
+| February   |                  2 |
+| March      |                  2 |
+| April      |                  1 |
+| May        |                  1 |
+| June       |                  1 |
+| July       |                  2 |
+| August     |                  1 |
+| September  |                  1 |
+| October    |                  2 |
+| November   |                  1 |
+| December   |                  2 |
++------------+--------------------+
+
+-----------------------------------------------------------------------------------------
+
+Addmissions :
+=============
+
+mysql> CREATE TABLE Admissions (
+    -> Admission_id INT PRIMARY KEY,
+    -> Patient_id INT,
+    -> Doctor_id INT,
+    -> admission_date DATE,
+    -> discharge_date DATE,
+    -> FOREIGN KEY (Patient_id) REFERENCES Patients(Patient_id)
+    -> ON UPDATE CASCADE ON DELETE CASCADE,
+    -> FOREIGN KEY (Doctor_id) REFERENCES Doctors(Doctor_id)
+    -> ON UPDATE CASCADE ON DELETE CASCADE
+    -> );
+
+mysql> INSERT INTO Admissions (Admission_id, Patient_id, Doctor_id, admission_date, discharge_date) VALUES
+    -> (1, 1, 1, '2025-04-10', '2025-04-14'),
+    -> (2, 2, 2, '2023-08-05', '2023-08-09'),
+    -> (3, 3, 3, '2026-03-12', '2026-03-17'),
+    -> (4, 4, 4, '2024-06-18', '2024-06-21'),
+    -> (5, 6, 6, '2026-07-15', '2026-07-22'),
+    -> (6, 7, 7, '2025-10-09', '2025-10-12'),
+    -> (7, 8, 8, '2024-12-02', '2024-12-06'),
+    -> (8, 9, 1, '2023-11-14', '2023-11-19'),
+    -> (9, 11, 3, '2024-03-22', '2024-03-28'),
+    -> (10, 12, 4, '2026-01-10', '2026-01-13'),
+    -> (11, 13, 5, '2023-05-17', '2023-05-24'),
+    -> (12, 14, 6, '2026-10-08', '2026-10-12'),
+    -> (13, 16, 8, '2024-09-12', '2024-09-15'),
+    -> (14, 17, 1, '2024-01-08', '2024-01-11'),
+    -> (15, 18, 2, '2026-02-25', '2026-03-02'),
+    -> (16, 19, 3, '2025-02-14', '2025-02-20'),
+    -> (17, 1, 1, '2025-09-01', '2025-09-03');
+
+mysql> SELECT * FROM Admissions;
++--------------+------------+-----------+----------------+----------------+
+| Admission_id | Patient_id | Doctor_id | admission_date | discharge_date |
++--------------+------------+-----------+----------------+----------------+
+|            1 |          1 |         1 | 2025-04-10     | 2025-04-14     |
+|            2 |          2 |         2 | 2023-08-05     | 2023-08-09     |
+|            3 |          3 |         3 | 2026-03-12     | 2026-03-17     |
+|            4 |          4 |         4 | 2024-06-18     | 2024-06-21     |
+|            5 |          6 |         6 | 2026-07-15     | 2026-07-22     |
+|            6 |          7 |         7 | 2025-10-09     | 2025-10-12     |
+|            7 |          8 |         8 | 2024-12-02     | 2024-12-06     |
+|            8 |          9 |         1 | 2023-11-14     | 2023-11-19     |
+|            9 |         11 |         3 | 2024-03-22     | 2024-03-28     |
+|           10 |         12 |         4 | 2026-01-10     | 2026-01-13     |
+|           11 |         13 |         5 | 2023-05-17     | 2023-05-24     |
+|           12 |         14 |         6 | 2026-10-08     | 2026-10-12     |
+|           13 |         16 |         8 | 2024-09-12     | 2024-09-15     |
+|           14 |         17 |         1 | 2024-01-08     | 2024-01-11     |
+|           15 |         18 |         2 | 2026-02-25     | 2026-03-02     |
+|           16 |         19 |         3 | 2025-02-14     | 2025-02-20     |
+|           17 |          1 |         1 | 2025-09-01     | 2025-09-03     |
++--------------+------------+-----------+----------------+----------------+
+
+mysql> SELECT P.Patient_id, P.Name,
+    -> SUM(DATEDIFF(AD.discharge_date, AD.admission_date)) AS Total_Stay_Days
+    -> FROM Patients AS P
+    -> JOIN Admissions AS AD ON P.Patient_id = AD.Patient_id
+    -> GROUP BY P.Patient_id, P.Name;
++------------+----------------+-----------------+
+| Patient_id | Name           | Total_Stay_Days |
++------------+----------------+-----------------+
+|          1 | Rahul Sharma   |               6 |
+|          2 | Priya Patel    |               4 |
+|          3 | Amit Shah      |               5 |
+|          4 | Neha Mehta     |               3 |
+|          6 | Anjali Desai   |               7 |
+|          7 | Karan Trivedi  |               3 |
+|          8 | Pooja Rathod   |               4 |
+|          9 | Suresh Kumar   |               5 |
+|         11 | Manish Parmar  |               6 |
+|         12 | Riya Jani      |               3 |
+|         13 | Harsh Vora     |               7 |
+|         14 | Kavita Chauhan |               4 |
+|         16 | Sneha Kapadia  |               3 |
+|         17 | Rohan Gohil    |               3 |
+|         18 | Meera Bhatt    |               5 |
+|         19 | Deepak Raval   |               6 |
++------------+----------------+-----------------+
+
+-----------------------------------------------------------------------------------------
+
+mysql> SELECT Record_id,Patient_id,Doctor_id,DATE_FORMAT(Treatment_Date,"%d-%m-%Y") AS Formated_Date FROM Medical_Records;
++-----------+------------+-----------+---------------+
+| Record_id | Patient_id | Doctor_id | Formated_Date |
++-----------+------------+-----------+---------------+
+|         1 |          1 |         1 | 10-04-2025    |
+|         2 |          2 |         2 | 05-08-2023    |
+|         3 |          4 |         4 | 18-06-2024    |
+|         4 |          7 |         7 | 09-10-2025    |
+|         5 |          8 |         8 | 02-12-2024    |
+|         6 |          9 |         1 | 14-11-2023    |
+|         7 |         11 |         3 | 22-03-2024    |
+|         8 |         12 |         4 | 10-01-2026    |
+|         9 |         13 |         5 | 17-05-2023    |
+|        10 |         16 |         8 | 12-09-2024    |
+|        11 |         17 |         1 | 08-01-2024    |
+|        12 |         19 |         3 | 14-02-2025    |
++-----------+------------+-----------+---------------+
 
 
+=========================================================================================
+
+10.
+
+mysql> UPDATE Patients SET NAME = UPPER(Name);
+
+mysql> SELECT * FROM Patients;
++------------+----------------+------------+--------+--------------+--------------------------+-------------------------------------+-------------------+
+| Patient_id | Name           | DOB        | Gender | Phone_Number | Email                    | Address                             | Registration_date |
++------------+----------------+------------+--------+--------------+--------------------------+-------------------------------------+-------------------+
+|          1 | RAHUL SHARMA   | 1990-05-14 | Male   | 9876543210   | rahul.sharma@gmail.com   | 12 MG Road, Rajkot                  | 2025-03-12        |
+|          2 | PRIYA PATEL    | 1995-08-22 | Female | 9876543211   | priya.patel@gmail.com    | 45 Kalawad Road, Rajkot             | 2023-07-19        |
+|          3 | AMIT SHAH      | 1985-02-03 | Male   | 9876543212   | amit.shah@gmail.com      | 8 Race Course, Rajkot               | 2026-02-08        |
+|          4 | NEHA MEHTA     | 1992-11-30 | Female | 9876543213   | neha.mehta@gmail.com     | 23 University Road, Rajkot          | 2024-05-23        |
+|          5 | VIKRAM JOSHI   | 1978-07-19 | Male   | 9876543214   | vikram.joshi@gmail.com   | 67 Yagnik Road, Rajkot              | 2023-01-14        |
+|          6 | ANJALI DESAI   | 2000-01-25 | Female | 9876543215   | anjali.desai@gmail.com   | 14 Raiya Road, Rajkot               | 2026-06-30        |
+|          7 | KARAN TRIVEDI  | 1988-09-09 | Male   | 9876543216   | karan.trivedi@gmail.com  | 90 Gondal Road, Rajkot              | 2025-09-05        |
+|          8 | POOJA RATHOD   | 1993-04-17 | Female | 9876543217   | pooja.rathod@gmail.com   | 5 Nana Mava Road, Rajkot            | 2024-11-17        |
+|          9 | SURESH KUMAR   | 1970-12-01 | Male   | 9876543218   | suresh.kumar@gmail.com   | Kalpvan c-2 1205,Korat chowk,Rajkot | 2023-10-02        |
+|         10 | DIVYA SOLANKI  | 1998-06-11 | Female | 9876543219   | divya.solanki@gmail.com  | 77 Kothariya Road, Rajkot           | 2026-04-21        |
+|         11 | MANISH PARMAR  | 1982-03-28 | Male   | 9876543220   | manish.parmar@gmail.com  | 19 Jawahar Road, Rajkot             | 2024-02-09        |
+|         12 | RIYA JANI      | 2002-10-05 | Female | 9876543221   | riya.jani@gmail.com      | 52 Amin Marg, Rajkot                | 2025-12-18        |
+|         13 | HARSH VORA     | 1996-02-14 | Male   | 9876543222   | harsh.vora@gmail.com     | 3 Sadhu Vaswani Road, Rajkot        | 2023-04-27        |
+|         14 | KAVITA CHAUHAN | 1975-08-08 | Female | 9876543223   | kavita.chauhan@gmail.com | 88 Mavdi Road, Rajkot               | 2026-09-11        |
+|         15 | NILESH PANDYA  | 1980-05-30 | Male   | 9876543224   | nilesh.pandya@gmail.com  | 41 Limda Chowk, Rajkot              | 2025-06-24        |
+|         16 | SNEHA KAPADIA  | 1991-12-12 | Female | 9876543225   | sneha.kapadia@gmail.com  | 26 Jubilee Garden, Rajkot           | 2024-08-03        |
+|         17 | ROHAN GOHIL    | 1999-07-07 | Male   | 9876543226   | rohan.gohil@gmail.com    | 10 Ring Road, Rajkot                | 2023-12-15        |
+|         18 | MEERA BHATT    | 1987-01-20 | Female | 9876543227   | meera.bhatt@gmail.com    | 64 Indira Circle, Rajkot            | 2026-01-19        |
+|         19 | DEEPAK RAVAL   | 1965-09-15 | Male   | 9876543228   | deepak.raval@gmail.com   | 35 Panchnath Road, Rajkot           | 2025-01-30        |
+|         20 | ISHA DAVE      | 2004-03-03 | Female | 9876543229   | isha.dave@gmail.com      | 72 Aji Dam Road, Rajkot             | 2024-10-26        |
++------------+----------------+------------+--------+--------------+--------------------------+-------------------------------------+-------------------+
+
+-----------------------------------------------------------------------------------------
+
+mysql> UPDATE Doctors SET Name = TRIM(Name) ;
+
+mysql> SELECT * FROM Doctors;
++-----------+---------------------+------------------+--------------+------------------------------+----------------+------------------+
+| Doctor_id | Name                | Specialization   | Phone_Number | Email                        | Available_days | Consultation_fee |
++-----------+---------------------+------------------+--------------+------------------------------+----------------+------------------+
+|         1 | Dr. Ramesh Mehta    | Cardiology       | 9898012345   | ramesh.mehta@hospital.com    | 2026-12-07     |              800 |
+|         2 | Dr. Sunita Patel    | Pediatrics       | 9898012346   | sunita.patel@hospital.com    | 2026-12-08     |              500 |
+|         3 | Dr. Arjun Shah      | Orthopedics      | 9898012347   | arjun.shah@hospital.com      | 2026-12-09     |              700 |
+|         4 | Dr. Kavita Joshi    | Dermatology      | 9898012348   | kavita.joshi@hospital.com    | 2026-12-10     |              600 |
+|         5 | Dr. Nikhil Desai    | Neurology        | 9898012349   | nikhil.desai@hospital.com    | 2026-12-11     |             1100 |
+|         6 | Dr. Pallavi Trivedi | Gynecology       | 9898012350   | pallavi.trivedi@hospital.com | 2026-12-12     |             1750 |
+|         7 | Dr. Hitesh Vora     | ENT              | 9898012351   | hitesh.vora@hospital.com     | 2026-12-14     |              550 |
+|         8 | Dr. Meena Raval     | General Medicine | 9898012352   | meena.raval@hospital.com     | 2026-12-15     |              400 |
++-----------+---------------------+------------------+--------------+------------------------------+----------------+------------------+
+
+-----------------------------------------------------------------------------------------
+
+mysql> UPDATE Patients
+    -> SET Phone_Number =  'Not Available'
+    -> WHERE Phone_Number IS NULL;
+
+mysql> UPDATE Doctors
+    -> SET Phone_Number =  'Not Available'
+    -> WHERE Phone_Number IS NULL;
+
+mysql> SELECT * FROM Patients;
++------------+----------------+------------+--------+--------------+--------------------------+-------------------------------------+-------------------+
+| Patient_id | Name           | DOB        | Gender | Phone_Number | Email                    | Address                             | Registration_date |
++------------+----------------+------------+--------+--------------+--------------------------+-------------------------------------+-------------------+
+|          1 | RAHUL SHARMA   | 1990-05-14 | Male   | 9876543210   | rahul.sharma@gmail.com   | 12 MG Road, Rajkot                  | 2025-03-12        |
+|          2 | PRIYA PATEL    | 1995-08-22 | Female | 9876543211   | priya.patel@gmail.com    | 45 Kalawad Road, Rajkot             | 2023-07-19        |
+|          3 | AMIT SHAH      | 1985-02-03 | Male   | 9876543212   | amit.shah@gmail.com      | 8 Race Course, Rajkot               | 2026-02-08        |
+|          4 | NEHA MEHTA     | 1992-11-30 | Female | 9876543213   | neha.mehta@gmail.com     | 23 University Road, Rajkot          | 2024-05-23        |
+|          5 | VIKRAM JOSHI   | 1978-07-19 | Male   | 9876543214   | vikram.joshi@gmail.com   | 67 Yagnik Road, Rajkot              | 2023-01-14        |
+|          6 | ANJALI DESAI   | 2000-01-25 | Female | 9876543215   | anjali.desai@gmail.com   | 14 Raiya Road, Rajkot               | 2026-06-30        |
+|          7 | KARAN TRIVEDI  | 1988-09-09 | Male   | 9876543216   | karan.trivedi@gmail.com  | 90 Gondal Road, Rajkot              | 2025-09-05        |
+|          8 | POOJA RATHOD   | 1993-04-17 | Female | 9876543217   | pooja.rathod@gmail.com   | 5 Nana Mava Road, Rajkot            | 2024-11-17        |
+|          9 | SURESH KUMAR   | 1970-12-01 | Male   | 9876543218   | suresh.kumar@gmail.com   | Kalpvan c-2 1205,Korat chowk,Rajkot | 2023-10-02        |
+|         10 | DIVYA SOLANKI  | 1998-06-11 | Female | 9876543219   | divya.solanki@gmail.com  | 77 Kothariya Road, Rajkot           | 2026-04-21        |
+|         11 | MANISH PARMAR  | 1982-03-28 | Male   | 9876543220   | manish.parmar@gmail.com  | 19 Jawahar Road, Rajkot             | 2024-02-09        |
+|         12 | RIYA JANI      | 2002-10-05 | Female | 9876543221   | riya.jani@gmail.com      | 52 Amin Marg, Rajkot                | 2025-12-18        |
+|         13 | HARSH VORA     | 1996-02-14 | Male   | 9876543222   | harsh.vora@gmail.com     | 3 Sadhu Vaswani Road, Rajkot        | 2023-04-27        |
+|         14 | KAVITA CHAUHAN | 1975-08-08 | Female | 9876543223   | kavita.chauhan@gmail.com | 88 Mavdi Road, Rajkot               | 2026-09-11        |
+|         15 | NILESH PANDYA  | 1980-05-30 | Male   | 9876543224   | nilesh.pandya@gmail.com  | 41 Limda Chowk, Rajkot              | 2025-06-24        |
+|         16 | SNEHA KAPADIA  | 1991-12-12 | Female | 9876543225   | sneha.kapadia@gmail.com  | 26 Jubilee Garden, Rajkot           | 2024-08-03        |
+|         17 | ROHAN GOHIL    | 1999-07-07 | Male   | 9876543226   | rohan.gohil@gmail.com    | 10 Ring Road, Rajkot                | 2023-12-15        |
+|         18 | MEERA BHATT    | 1987-01-20 | Female | 9876543227   | meera.bhatt@gmail.com    | 64 Indira Circle, Rajkot            | 2026-01-19        |
+|         19 | DEEPAK RAVAL   | 1965-09-15 | Male   | 9876543228   | deepak.raval@gmail.com   | 35 Panchnath Road, Rajkot           | 2025-01-30        |
+|         20 | ISHA DAVE      | 2004-03-03 | Female | 9876543229   | isha.dave@gmail.com      | 72 Aji Dam Road, Rajkot             | 2024-10-26        |
++------------+----------------+------------+--------+--------------+--------------------------+-------------------------------------+-------------------+
+
+mysql> SELECT * FROM Doctors;
++-----------+---------------------+------------------+--------------+------------------------------+----------------+------------------+
+| Doctor_id | Name                | Specialization   | Phone_Number | Email                        | Available_days | Consultation_fee |
++-----------+---------------------+------------------+--------------+------------------------------+----------------+------------------+
+|         1 | Dr. Ramesh Mehta    | Cardiology       | 9898012345   | ramesh.mehta@hospital.com    | 2026-12-07     |              800 |
+|         2 | Dr. Sunita Patel    | Pediatrics       | 9898012346   | sunita.patel@hospital.com    | 2026-12-08     |              500 |
+|         3 | Dr. Arjun Shah      | Orthopedics      | 9898012347   | arjun.shah@hospital.com      | 2026-12-09     |              700 |
+|         4 | Dr. Kavita Joshi    | Dermatology      | 9898012348   | kavita.joshi@hospital.com    | 2026-12-10     |              600 |
+|         5 | Dr. Nikhil Desai    | Neurology        | 9898012349   | nikhil.desai@hospital.com    | 2026-12-11     |             1100 |
+|         6 | Dr. Pallavi Trivedi | Gynecology       | 9898012350   | pallavi.trivedi@hospital.com | 2026-12-12     |             1750 |
+|         7 | Dr. Hitesh Vora     | ENT              | 9898012351   | hitesh.vora@hospital.com     | 2026-12-14     |              550 |
+|         8 | Dr. Meena Raval     | General Medicine | 9898012352   | meena.raval@hospital.com     | 2026-12-15     |              400 |
++-----------+---------------------+------------------+--------------+------------------------------+----------------+------------------+
 
 
+=========================================================================================
+
+11.
+
+mysql> SELECT D.Name,A.Doctor_id,COUNT(A.Patient_id) AS Patients,RANK() OVER(ORDER BY COUNT(A.Patient_id) DESC) AS RANKING FROM Doctors AS D
+    -> JOIN
+    -> Appointments AS A
+    -> ON D.Doctor_id = A.Doctor_id
+    -> GROUP BY D.Name,A.Doctor_id;
++---------------------+-----------+----------+---------+
+| Name                | Doctor_id | Patients | RANKING |
++---------------------+-----------+----------+---------+
+| Dr. Ramesh Mehta    |         1 |        3 |       1 |
+| Dr. Arjun Shah      |         3 |        3 |       1 |
+| Dr. Kavita Joshi    |         4 |        3 |       1 |
+| Dr. Sunita Patel    |         2 |        2 |       4 |
+| Dr. Pallavi Trivedi |         6 |        2 |       4 |
+| Dr. Hitesh Vora     |         7 |        2 |       4 |
+| Dr. Meena Raval     |         8 |        2 |       4 |
+| Dr. Nikhil Desai    |         5 |        1 |       8 |
++---------------------+-----------+----------+---------+
+
+-----------------------------------------------------------------------------------------
+
+mysql> SELECT YEAR(Payment_date) AS Year,
+    -> MONTHNAME(Payment_date) AS Month_Name,
+    -> SUM(Amount) AS Monthly_Revenue,
+    -> SUM(SUM(Amount)) OVER (ORDER BY YEAR(Payment_date), MONTH(Payment_date)) AS Cumulative_Revenue
+    -> FROM Billing
+    -> WHERE Payment_Status = 'Paid'
+    -> GROUP BY YEAR(Payment_date), MONTH(Payment_date), MONTHNAME(Payment_date)
+    -> ORDER BY YEAR(Payment_date), MONTH(Payment_date);
++------+------------+-----------------+--------------------+
+| Year | Month_Name | Monthly_Revenue | Cumulative_Revenue |
++------+------------+-----------------+--------------------+
+| 2023 | May        |            1000 |               1000 |
+| 2023 | August     |             500 |               1500 |
+| 2023 | November   |             800 |               2300 |
+| 2024 | January    |             800 |               3100 |
+| 2024 | March      |             700 |               3800 |
+| 2024 | June       |             600 |               4400 |
+| 2024 | September  |             400 |               4800 |
+| 2024 | December   |             400 |               5200 |
+| 2025 | February   |             700 |               5900 |
+| 2025 | April      |             800 |               6700 |
+| 2025 | October    |             550 |               7250 |
+| 2026 | January    |             600 |               7850 |
++------+------------+-----------------+--------------------+
+
+-----------------------------------------------------------------------------------------
+
+mysql> SELECT YEAR(Appointment_date) AS Year,
+    ->        MONTHNAME(Appointment_date) AS Month_Name,
+    ->        COUNT(Appointment_id) AS Monthly_Appointments,
+    ->        SUM(COUNT(Appointment_id)) OVER (ORDER BY YEAR(Appointment_date), MONTH(Appointment_date)) AS Running_Total
+    -> FROM Appointments
+    -> GROUP BY YEAR(Appointment_date), MONTH(Appointment_date), MONTHNAME(Appointment_date)
+    -> ORDER BY YEAR(Appointment_date), MONTH(Appointment_date);
++------+------------+----------------------+---------------+
+| Year | Month_Name | Monthly_Appointments | Running_Total |
++------+------------+----------------------+---------------+
+| 2023 | May        |                    1 |             1 |
+| 2023 | August     |                    1 |             2 |
+| 2023 | November   |                    1 |             3 |
+| 2024 | January    |                    1 |             4 |
+| 2024 | March      |                    1 |             5 |
+| 2024 | June       |                    1 |             6 |
+| 2024 | September  |                    1 |             7 |
+| 2024 | December   |                    1 |             8 |
+| 2025 | February   |                    1 |             9 |
+| 2025 | April      |                    1 |            10 |
+| 2025 | July       |                    1 |            11 |
+| 2025 | October    |                    1 |            12 |
+| 2026 | January    |                    1 |            13 |
+| 2026 | February   |                    1 |            14 |
+| 2026 | March      |                    1 |            15 |
+| 2026 | July       |                    1 |            16 |
+| 2026 | October    |                    1 |            17 |
+| 2026 | December   |                    1 |            18 |
++------+------------+----------------------+---------------+
+
+=========================================================================================
+
+12.
+
+mysql> SELECT Patient_id,
+    ->        COUNT(*) AS Record_Count,
+    ->        CASE
+    ->            WHEN COUNT(*) > 5  THEN 'High'
+    ->            WHEN COUNT(*) >= 3 THEN 'Medium'
+    ->            ELSE 'Low'
+    ->        END AS Patient_Risk_Level
+    -> FROM Medical_Records
+    -> GROUP BY Patient_id
+    -> ORDER BY Record_Count DESC;
++------------+--------------+--------------------+
+| Patient_id | Record_Count | Patient_Risk_Level |
++------------+--------------+--------------------+
+|          1 |            6 | High               |
+|         16 |            5 | Medium             |
+|          2 |            1 | Low                |
+|          4 |            1 | Low                |
+|          7 |            1 | Low                |
+|          8 |            1 | Low                |
+|          9 |            1 | Low                |
+|         11 |            1 | Low                |
+|         12 |            1 | Low                |
+|         13 |            1 | Low                |
+|         17 |            1 | Low                |
+|         19 |            1 | Low                |
++------------+--------------+--------------------+
+
+-----------------------------------------------------------------------------------------
+
+mysql> ALTER TABLE Doctors ADD COLUMN Experience_Years INT;
+
+mysql> UPDATE Doctors SET Experience_Years = 22 WHERE Doctor_id = 1;
+mysql> UPDATE Doctors SET Experience_Years = 16 WHERE Doctor_id = 2;
+mysql> UPDATE Doctors SET Experience_Years = 15 WHERE Doctor_id = 3;
+mysql> UPDATE Doctors SET Experience_Years = 5  WHERE Doctor_id = 4;
+mysql> UPDATE Doctors SET Experience_Years = 10 WHERE Doctor_id = 5;
+mysql> UPDATE Doctors SET Experience_Years = 4  WHERE Doctor_id = 6;
+mysql> UPDATE Doctors SET Experience_Years = 2  WHERE Doctor_id = 7;
+mysql> UPDATE Doctors SET Experience_Years = 12 WHERE Doctor_id = 8;
 
 
+mysql> SELECT Doctor_id,
+    ->        Name,
+    ->        Specialization,
+    ->        Experience_Years,
+    ->        CASE
+    ->            WHEN Experience_Years > 15  THEN 'Senior'
+    ->            WHEN Experience_Years >= 5  THEN 'Mid-Level'
+    ->            ELSE 'Junior'
+    ->        END AS Doctor_Category
+    -> FROM Doctors
+    -> ORDER BY Experience_Years DESC;
++-----------+---------------------+------------------+------------------+-----------------+
+| Doctor_id | Name                | Specialization   | Experience_Years | Doctor_Category |
++-----------+---------------------+------------------+------------------+-----------------+
+|         1 | Dr. Ramesh Mehta    | Cardiology       |               22 | Senior          |
+|         2 | Dr. Sunita Patel    | Pediatrics       |               16 | Senior          |
+|         3 | Dr. Arjun Shah      | Orthopedics      |               15 | Mid-Level       |
+|         8 | Dr. Meena Raval     | General Medicine |               12 | Mid-Level       |
+|         5 | Dr. Nikhil Desai    | Neurology        |               10 | Mid-Level       |
+|         4 | Dr. Kavita Joshi    | Dermatology      |                5 | Mid-Level       |
+|         6 | Dr. Pallavi Trivedi | Gynecology       |                4 | Junior          |
+|         7 | Dr. Hitesh Vora     | ENT              |                2 | Junior          |
++-----------+---------------------+------------------+------------------+-----------------+
 
+
+=========================================================================================

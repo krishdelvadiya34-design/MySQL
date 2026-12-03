@@ -1,196 +1,287 @@
-# Hospital Management System (MySQL Practical Test)
-
-A MySQL practical project that models a small hospital: patients, doctors, appointments, medical records, billing and departments. It includes table definitions, sample data and a set of SQL queries for reporting.
-
-- **Database name:** `practical_test`
-- **Database engine:** MySQL (InnoDB)
-- **All sample data is fictional**, for practice only.
-
+# 🏥 Hospital Management System – MySQL Practical Test
+ 
+A MySQL practical project that models a small hospital database and solves 12 SQL tasks covering **DDL, DML, joins, aggregation, window functions, constraints, and CASE-based business rules**.
+ 
+![MySQL](https://img.shields.io/badge/Database-MySQL-blue?logo=mysql&logoColor=white)
+![SQL](https://img.shields.io/badge/Language-SQL-orange)
+![Status](https://img.shields.io/badge/Status-Completed-brightgreen)
+ 
 ---
-
-## Database Structure
-
-### Tables
-
-| # | Table | Purpose |
-|---|-------|---------|
-| 1 | `Patients` | Patient details (name, DOB, contact, address, registration date) |
-| 2 | `Doctors` | Doctor details (specialization, contact, available date, consultation fee) |
-| 3 | `Appointments` | Links patients to doctors with a date and status |
-| 4 | `Medical_Records` | Diagnosis and prescription for each treatment |
-| 5 | `Billing` | Invoices for appointments with payment status |
-| 6 | `Departments` | List of hospital departments |
-| 7 | `Doctor_Department` | Mapping table between doctors and departments |
-
-### Relationships
-
+ 
+## 📑 Table of Contents
+ 
+- [📌 Overview](#-overview)
+- [🗂️ Database Schema](#️-database-schema)
+- [🔗 Relationships](#-relationships)
+- [🚀 Getting Started](#-getting-started)
+- [✅ Tasks Solved](#-tasks-solved)
+- [📊 Sample Results](#-sample-results)
+- [🧠 Business Rules](#-business-rules)
+- [💡 Key Concepts Used](#-key-concepts-used)
+- [📝 Notes](#-notes)
+ 
+---
+ 
+## 📌 Overview
+ 
+| Item | Details |
+|------|---------|
+| 🗃️ Database name | `PRACTICAL_TEST` |
+| 🛠️ RDBMS | MySQL 8.0+ (window functions required) |
+| 📋 Tables | 8 |
+| 👥 Patients | 20 |
+| 👨‍⚕️ Doctors | 8 |
+| 📅 Appointments | 20 |
+ 
+---
+ 
+## 🗂️ Database Schema
+ 
+### 1️⃣ 🧑 Patients
+| Column | Type | Notes |
+|--------|------|-------|
+| `Patient_id` | INT | 🔑 Primary Key |
+| `Name` | VARCHAR(50) | |
+| `DOB` | DATE | |
+| `Gender` | VARCHAR(10) | |
+| `Phone_Number` | VARCHAR(12) | |
+| `Email` | VARCHAR(100) | |
+| `Address` | VARCHAR(200) | |
+| `Registration_date` | DATE | |
+ 
+### 2️⃣ 👨‍⚕️ Doctors
+| Column | Type | Notes |
+|--------|------|-------|
+| `Doctor_id` | INT | 🔑 Primary Key |
+| `Name` | VARCHAR(50) | |
+| `Specialization` | VARCHAR(50) | |
+| `Phone_Number` | VARCHAR(12) | |
+| `Email` | VARCHAR(100) | |
+| `Available_days` | DATE | |
+| `Consultation_fee` | INT | |
+| `Experience_Years` | INT | ➕ Added later via `ALTER TABLE` |
+ 
+### 3️⃣ 📅 Appointments
+| Column | Type | Notes |
+|--------|------|-------|
+| `Appointment_id` | INT | 🔑 Primary Key |
+| `Patient_id` | INT | 🔗 FK → Patients |
+| `Doctor_id` | INT | 🔗 FK → Doctors |
+| `Appointment_date` | DATE | |
+| `Status` | VARCHAR(20) | Completed / Cancelled / Scheduled |
+ 
+### 4️⃣ 📋 Medical_Records
+| Column | Type | Notes |
+|--------|------|-------|
+| `Record_id` | INT | 🔑 Primary Key |
+| `Patient_id` | INT | 🔗 FK → Patients |
+| `Doctor_id` | INT | 🔗 FK → Doctors |
+| `Diagnosis` | VARCHAR(100) | |
+| `Prescription` | VARCHAR(100) | |
+| `Treatment_date` | DATE | |
+ 
+### 5️⃣ 💰 Billing
+| Column | Type | Notes |
+|--------|------|-------|
+| `Invoice_id` | INT | 🔑 Primary Key |
+| `Patient_id` | INT | 🔗 FK → Patients |
+| `Appointment_id` | INT | 🔗 FK → Appointments |
+| `Amount` | FLOAT | |
+| `Payment_Status` | VARCHAR(20) | Paid / Pending / Cancelled |
+| `Payment_date` | DATE | |
+ 
+### 6️⃣ 🏢 Departments
+| Column | Type | Notes |
+|--------|------|-------|
+| `Department_id` | INT | 🔑 Primary Key |
+| `Department_Name` | VARCHAR(50) | |
+ 
+### 7️⃣ 🔀 Doctor_Department *(junction table)*
+| Column | Type | Notes |
+|--------|------|-------|
+| `Doctor_id` | INT | 🔗 FK → Doctors |
+| `Department_id` | INT | 🔗 FK → Departments |
+ 
+### 8️⃣ 🛏️ Admissions
+| Column | Type | Notes |
+|--------|------|-------|
+| `Admission_id` | INT | 🔑 Primary Key |
+| `Patient_id` | INT | 🔗 FK → Patients |
+| `Doctor_id` | INT | 🔗 FK → Doctors |
+| `admission_date` | DATE | |
+| `discharge_date` | DATE | |
+ 
+---
+ 
+## 🔗 Relationships
+ 
 ```
 Patients ──< Appointments >── Doctors
-Patients ──< Medical_Records >── Doctors
-Patients ──< Billing >── Appointments
-Doctors  ──< Doctor_Department >── Departments
+   │              │               │
+   │              └──< Billing    ├──< Medical_Records >── Patients
+   │                              │
+   ├──< Medical_Records           ├──< Admissions >── Patients
+   │                              │
+   └──< Billing                   └──< Doctor_Department >── Departments
 ```
-
-- All foreign keys use `ON UPDATE CASCADE` and `ON DELETE CASCADE`.
-- Deleting a patient or doctor also deletes their appointments, records and invoices (and deleting an appointment deletes its invoice).
-
-### Column Summary
-
-**Patients:** `Patient_id` (PK), `Name`, `DOB`, `Gender`, `Phone_Number`, `Email`, `Address`, `Registration_date`
-
-**Doctors:** `Doctor_id` (PK), `Name`, `Specialization`, `Phone_Number`, `Email`, `Available_days` (DATE), `Consultation_fee`
-
-**Appointments:** `Appointment_id` (PK), `Patient_id` (FK), `Doctor_id` (FK), `Appointment_date`, `Status` (Scheduled / Completed / Cancelled)
-
-**Medical_Records:** `Record_id` (PK), `Patient_id` (FK), `Doctor_id` (FK), `Diagnosis`, `Prescription`, `Treatment_date`
-
-**Billing:** `Invoice_id` (PK), `Patient_id` (FK), `Appointment_id` (FK), `Amount`, `Payment_Status` (Paid / Pending / Cancelled), `Payment_date`
-
-**Departments:** `Department_id` (PK), `Department_Name`
-
-**Doctor_Department:** `Doctor_id` (FK), `Department_id` (FK)
-
+ 
+All foreign keys use **`ON UPDATE CASCADE`** and **`ON DELETE CASCADE`** 🔄, so changes to a parent row automatically propagate to child rows.
+ 
 ---
-
-## Sample Data
-
-| Table | Rows |
-|-------|------|
-| Patients | 20 |
-| Doctors | 8 |
-| Appointments | 20 |
-| Medical_Records | 12 |
-| Billing | 14 |
-| Departments | 8 |
-| Doctor_Department | 8 |
-
-Patient registration dates and appointment dates are spread across 2023-2026.
-
+ 
+## 🚀 Getting Started
+ 
+```sql
+-- 1. Create and select the database
+CREATE DATABASE PRACTICAL_TEST;
+USE PRACTICAL_TEST;
+ 
+-- 2. Create the tables (in this order, because of foreign keys)
+--    Patients → Doctors → Appointments → Medical_Records
+--    → Billing → Departments → Doctor_Department → Admissions
+ 
+-- 3. Insert the sample data
+-- 4. Run the task queries
+```
+ 
+▶️ **Run order matters:** parent tables (`Patients`, `Doctors`, `Departments`) must be created and populated before child tables.
+ 
 ---
-
-## How to Run
-
-1. Open the MySQL command line or a client such as MySQL Workbench.
-2. Create and select the database:
-   ```sql
-   CREATE DATABASE practical_test;
-   USE practical_test;
-   ```
-3. Create the tables in this order, so foreign keys resolve:
-   `Patients` → `Doctors` → `Appointments` → `Medical_Records` → `Billing` → `Departments` → `Doctor_Department`
-4. Insert the data in the same order.
-5. Verify with `SELECT * FROM <table_name>;`.
-
+ 
+## ✅ Tasks Solved
+ 
+| # | 🎯 Topic | What It Covers |
+|---|----------|----------------|
+| 1 | ✏️ Data Manipulation | Insert data, `UPDATE` a patient address, `DELETE` old cancelled appointments |
+| 2 | 🔍 Filtering & Sorting | Patients registered in 2025, top 5 bills (`ORDER BY` + `LIMIT`), doctors with fee > 1000 |
+| 3 | 🎛️ Conditions & Subqueries | `AND` / `OR` filters, patients with no appointment in the last year (`NOT IN` subquery) |
+| 4 | 📊 Grouping & Joins | Sort doctors, patients per doctor, revenue per department (multi-table join) |
+| 5 | 🧮 Aggregate Functions | Total revenue, busiest doctor, average consultation fee |
+| 6 | 🔒 Constraints | Primary/foreign keys, `DESCRIBE`, invalid insert tests that trigger FK errors |
+| 7 | 🔗 Joins | `INNER`, `LEFT`, `RIGHT` and `FULL OUTER` (via `UNION`) joins |
+| 8 | 🎯 HAVING & Nested Queries | Doctors with > 50 patients, top-spending patient, dermatology patients |
+| 9 | 📆 Date Functions | Appointments per month, total hospital stay (`DATEDIFF`), `DATE_FORMAT` |
+| 10 | 🔤 String & NULL Functions | `UPPER`, `TRIM`, replacing `NULL` phone numbers |
+| 11 | 🪟 Window Functions | `RANK()`, cumulative revenue, running appointment totals |
+| 12 | 🧠 CASE Logic | Patient risk level and doctor experience category |
+ 
 ---
-
-## Tasks and Queries
-
-### 1. Data setup
-- Created all 7 tables and inserted sample data.
-- Updated the address of patient 9:
-  ```sql
-  UPDATE Patients SET Address = 'Kalpvan c-2 1205,Korat chowk,Rajkot' WHERE Patient_id = 9;
-  ```
-- Deleted old cancelled appointments:
-  ```sql
-  DELETE FROM Appointments
-  WHERE MONTH(CURDATE()) - MONTH(Appointment_date) > 6 AND Status = "Cancelled";
-  ```
-  > Note: this compares only month numbers and ignores the year. A safer version is
-  > `WHERE Appointment_date < DATE_SUB(CURDATE(), INTERVAL 6 MONTH) AND Status = 'Cancelled';`
-
-### 2. Filtering and sorting
-- Patients registered in 2025:
-  ```sql
-  SELECT * FROM Patients WHERE YEAR(Registration_date) = 2025;
-  ```
-- Top 5 highest bills:
-  ```sql
-  SELECT * FROM Billing ORDER BY Amount DESC LIMIT 5;
-  ```
-- Doctors with a consultation fee above 1000:
-  ```sql
-  SELECT * FROM Doctors WHERE Consultation_fee > 1000;
-  ```
-
-### 3. Conditions and subqueries
-- Scheduled appointments for doctor 3:
-  ```sql
-  SELECT * FROM Appointments WHERE Status = "Scheduled" AND Doctor_id = 3;
-  ```
-- Cardiology or Neurology doctors:
-  ```sql
-  SELECT * FROM Doctors WHERE Specialization = "Cardiology" OR Specialization = "Neurology";
-  ```
-- Patients who have NOT visited in the past year:
-  ```sql
-  SELECT * FROM Patients
-  WHERE Patient_id NOT IN (
-      SELECT Patient_id FROM Appointments
-      WHERE Appointment_date >= DATE_SUB(CURDATE(), INTERVAL 1 YEAR)
-        AND Appointment_date <= CURDATE()
-  );
-  ```
-
-### 4. Sorting, grouping and joins
-- All doctors sorted by specialization:
-  ```sql
-  SELECT * FROM Doctors ORDER BY Specialization;
-  ```
-- Number of appointments per doctor:
-  ```sql
-  SELECT D.Name, A.Doctor_id, COUNT(Patient_id) AS Patients
-  FROM Doctors AS D
-  JOIN Appointments AS A ON D.Doctor_id = A.Doctor_id
-  GROUP BY D.Name, A.Doctor_id;
-  ```
-- Total revenue per department:
-  ```sql
-  SELECT DEP.Department_Name, SUM(B.Amount)
-  FROM Departments AS DEP
-  JOIN Doctor_Department AS DD ON DEP.Department_id = DD.Department_id
-  JOIN Appointments AS A ON DD.Doctor_id = A.Doctor_id
-  JOIN Billing AS B ON A.Appointment_id = B.Appointment_id
-  WHERE B.Payment_Status = 'Paid'
-  GROUP BY DEP.Department_Name;
-  ```
-
-### 5. Aggregate functions
-- Total revenue collected (Paid invoices only): **7850**
-  ```sql
-  SELECT SUM(Amount) AS Total_Revenue FROM Billing WHERE Payment_Status = 'Paid';
-  ```
-- Doctor with the most appointments (Dr. Ramesh Mehta, 3 appointments):
-  ```sql
-  SELECT D.Name, A.Doctor_id, COUNT(Patient_id) AS Patients
-  FROM Doctors AS D
-  JOIN Appointments AS A ON D.Doctor_id = A.Doctor_id
-  GROUP BY D.Name, A.Doctor_id
-  ORDER BY COUNT(Patient_id) DESC
-  LIMIT 1;
-  ```
-- Average consultation fee: **800**
-  ```sql
-  SELECT AVG(Consultation_fee) AS AVG_FEE FROM Doctors;
-  ```
-
+ 
+## 📊 Sample Results
+ 
+### 💵 Total Revenue (Paid invoices)
+```sql
+SELECT SUM(Amount) AS Total_Revenue FROM Billing WHERE Payment_Status = 'Paid';
+```
+➡️ **₹7,850**
+ 
+### 🏆 Busiest Doctor
+➡️ **Dr. Ramesh Mehta** (3 appointments; tied with Dr. Arjun Shah and Dr. Kavita Joshi)
+ 
+### 💎 Top-Spending Patient
+➡️ **Harsh Vora**, ₹1,000
+ 
+### 📈 Revenue by Department (Paid)
+| Department | Revenue |
+|------------|---------|
+| Cardiology | 2400 |
+| Dermatology | 1800 |
+| Orthopedics | 1400 |
+| Neurology | 1000 |
+| General Medicine | 800 |
+| ENT | 550 |
+| Pediatrics | 500 |
+ 
+### 💰 Average Consultation Fee
+➡️ **₹800**
+ 
 ---
-
-## Concepts Practiced
-
-- `CREATE TABLE` with primary and foreign keys
-- `ON UPDATE CASCADE` / `ON DELETE CASCADE`
-- `INSERT`, `UPDATE`, `DELETE`
-- `WHERE`, `AND`, `OR`, `ORDER BY`, `LIMIT`
-- Date functions: `YEAR()`, `MONTH()`, `CURDATE()`, `DATE_SUB()`
-- Subqueries with `NOT IN`
-- `JOIN`, `GROUP BY`, `COUNT()`, `SUM()`, `AVG()`
-
+ 
+## 🧠 Business Rules
+ 
+### 🩺 Patient Risk Level (Task 12)
+ 
+| Medical Records | Risk Level |
+|-----------------|------------|
+| More than 5 | 🔴 **High** |
+| 3 to 5 | 🟡 **Medium** |
+| Otherwise | 🟢 **Low** |
+ 
+```sql
+SELECT Patient_id,
+       COUNT(*) AS Record_Count,
+       CASE
+           WHEN COUNT(*) > 5  THEN 'High'
+           WHEN COUNT(*) >= 3 THEN 'Medium'
+           ELSE 'Low'
+       END AS Patient_Risk_Level
+FROM Medical_Records
+GROUP BY Patient_id
+ORDER BY Record_Count DESC;
+```
+ 
+**Result:** Patient 1 → 🔴 High (6 records), Patient 16 → 🟡 Medium (5 records), all others → 🟢 Low.
+ 
+### 👨‍⚕️ Doctor Category (Task 12)
+ 
+| Experience | Category |
+|------------|----------|
+| More than 15 years | 🏅 **Senior** |
+| 5 to 15 years | 🎖️ **Mid-Level** |
+| Otherwise | 🌱 **Junior** |
+ 
+```sql
+SELECT Doctor_id, Name, Specialization, Experience_Years,
+       CASE
+           WHEN Experience_Years > 15 THEN 'Senior'
+           WHEN Experience_Years >= 5 THEN 'Mid-Level'
+           ELSE 'Junior'
+       END AS Doctor_Category
+FROM Doctors
+ORDER BY Experience_Years DESC;
+```
+ 
+| Doctor | Years | Category |
+|--------|-------|----------|
+| Dr. Ramesh Mehta | 22 | Senior |
+| Dr. Sunita Patel | 16 | Senior |
+| Dr. Arjun Shah | 15 | Mid-Level |
+| Dr. Meena Raval | 12 | Mid-Level |
+| Dr. Nikhil Desai | 10 | Mid-Level |
+| Dr. Kavita Joshi | 5 | Mid-Level |
+| Dr. Pallavi Trivedi | 4 | Junior |
+| Dr. Hitesh Vora | 2 | Junior |
+ 
 ---
-
-## Notes and Known Limitations
-
-- `Doctors.Available_days` is a `DATE` column, so it stores a single date per doctor, not weekdays. Change it to `VARCHAR` if you want values like `Mon, Wed, Fri`.
-- `Billing` contains no invoices for appointments 3, 6, 10, 14 and 18.
-- Always run a `SELECT` with the same `WHERE` clause before running a `DELETE`, or wrap the delete in `START TRANSACTION;` so it can be rolled back.
-- Because of `ON DELETE CASCADE`, deleting a parent row silently removes related rows in child tables.
+ 
+## 💡 Key Concepts Used
+ 
+- 🧱 **DDL:** `CREATE`, `ALTER`, `DESCRIBE`
+- ✍️ **DML:** `INSERT`, `UPDATE`, `DELETE`
+- 🔗 **Constraints:** `PRIMARY KEY`, `FOREIGN KEY`, `ON DELETE/UPDATE CASCADE`
+- 🔍 **Querying:** `WHERE`, `ORDER BY`, `LIMIT`, `GROUP BY`, `HAVING`
+- 🧮 **Aggregates:** `SUM`, `COUNT`, `AVG`, `MAX`
+- 🤝 **Joins:** `INNER`, `LEFT`, `RIGHT`, `FULL OUTER` (via `UNION`)
+- 🪆 **Subqueries:** nested queries and derived tables
+- 📆 **Date functions:** `YEAR`, `MONTH`, `MONTHNAME`, `DATEDIFF`, `DATE_FORMAT`, `DATE_SUB`, `CURDATE`
+- 🔤 **String functions:** `UPPER`, `TRIM`
+- 🪟 **Window functions:** `RANK() OVER`, cumulative `SUM() OVER`
+- 🧠 **Conditional logic:** `CASE WHEN`
+ 
+---
+ 
+## 📝 Notes
+ 
+- ⚠️ MySQL has no native `FULL OUTER JOIN`, so it is simulated with `LEFT JOIN ... UNION ... RIGHT JOIN`.
+- 🪟 Window functions (`RANK`, `SUM() OVER`) need **MySQL 8.0 or later**.
+- 🧪 Extra `Medical_Records` rows were added for patients 1 and 16 so that the High and Medium risk tiers could be tested.
+- ➕ The `Experience_Years` column was added to `Doctors` with `ALTER TABLE` to support the doctor categorization rule.
+- 🛏️ The `Admissions` table was created separately for the date-function task (total stay per patient).
+- 🔒 Invalid inserts (for example, a non-existent `Doctor_id = 9999`) correctly fail with **Error 1452** thanks to foreign key constraints.
+ 
+---
+ 
+## 👨‍💻 Author
+ 
+Made with ❤️ and a lot of SQL for the **Hospital Management Practical Test** 🏥
+ 
